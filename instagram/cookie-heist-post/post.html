@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Cookie Heist</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  /* riyad__31mh — "Object Hero" style (owner's pick, option 2):
+     white page, one real photo object with a warm blur glow of itself,
+     big headline (different font per slide), Apple emoji stickers, interactive bits. */
+  :root{ --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#86868b; --hair:#e5e5ea; --mist:#f5f5f7; --warm:#c8782a; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{height:1350px;overflow:hidden;background:#fff}
+  .strip{display:flex;width:max-content}
+  .s{position:relative;width:1080px;height:1350px;flex:none;overflow:hidden;background:#fff;color:var(--ink);font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased;text-align:center}
+  .col{position:absolute;top:0;bottom:150px;left:80px;right:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+  .eyebrow{font-size:25px;font-weight:600;color:var(--ink3);margin-bottom:18px}
+  h1{font-size:104px;line-height:1;letter-spacing:-.03em}
+  h2{font-size:84px;line-height:1.03;letter-spacing:-.03em}
+  .sub{font-size:31px;line-height:1.45;color:var(--ink2);max-width:880px;margin-top:22px}
+  .sub b{color:var(--ink);font-weight:600}
+  .foot{position:absolute;bottom:62px;left:0;right:0;display:flex;justify-content:center;gap:12px;color:var(--ink3);font-size:20px;z-index:4}
+  .foot .h{font-weight:600;color:var(--ink)}
+  .dots{position:absolute;bottom:116px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:4}
+  .dots i{width:7px;height:7px;border-radius:99px;background:#d2d2d7;display:block}
+  .dots i.on{background:var(--ink);width:22px}
+  .credit{position:absolute;right:28px;bottom:22px;font-size:14px;color:var(--ink3);z-index:4}
+
+  .f-dm h1,.f-dm h2{font-family:"DM Serif Display";font-weight:400;letter-spacing:-.02em}
+  .f-fraunces h1,.f-fraunces h2{font-family:"Fraunces";font-weight:800;letter-spacing:-.035em}
+  .f-serif h1,.f-serif h2{font-family:"Instrument Serif";font-weight:400;letter-spacing:-.015em;font-size:118px;line-height:.96}
+  .f-sora h1,.f-sora h2{font-family:"Sora";font-weight:700;letter-spacing:-.05em}
+  .f-grotesk h1,.f-grotesk h2{font-family:"Space Grotesk";font-weight:700;letter-spacing:-.045em}
+  .f-tight h1,.f-tight h2{font-family:"Inter Tight";font-weight:800;letter-spacing:-.045em}
+  .f-mono h1,.f-mono h2{font-family:"JetBrains Mono";font-weight:800;letter-spacing:-.05em;font-size:68px;line-height:1.1}
+  .f-manrope h1,.f-manrope h2{font-family:"Manrope";font-weight:800;letter-spacing:-.045em}
+  em{font-style:italic}
+
+  /* hero object with its own blurred glow */
+  .hero{position:relative;flex:none}
+  .hero .glow{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:blur(70px) saturate(1.9);opacity:.6;z-index:0}
+  .hero .main{position:relative;display:block;width:100%;z-index:1}
+  .hero.photo .glow{object-fit:cover;border-radius:40px;inset:4%;width:92%;height:92%;opacity:.55}
+  .hero.photo .main{border-radius:36px;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+  .warmwash{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 30%,rgba(255,196,120,.18),transparent 70%);z-index:0}
+
+  /* Apple emoji stickers */
+  .st{position:absolute;z-index:3;filter:drop-shadow(0 18px 24px rgba(0,0,0,.16))}
+  img.i{display:inline-block;vertical-align:-.15em}
+
+  /* glass */
+  .glass{background:rgba(255,255,255,.66);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.95);box-shadow:0 24px 50px rgba(0,0,0,.08)}
+  .badge{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;border-radius:99px;padding:14px 26px;font-size:27px;font-weight:700;white-space:nowrap}
+  .badge img{width:38px;height:38px}
+  .code{font-family:"JetBrains Mono";font-weight:600}
+  .chip{display:inline-flex;align-items:center;gap:12px;border-radius:99px;padding:13px 26px;font-size:24px;font-weight:600;margin-top:26px}
+  .chip img{width:34px;height:34px}
+
+  /* interactive: quiz buttons */
+  .quiz{display:flex;gap:18px;margin-top:38px}
+  .quiz div{display:flex;align-items:center;gap:14px;border-radius:26px;padding:22px 40px;font-size:34px;font-weight:700;background:var(--mist);border:2px solid var(--hair)}
+  .quiz div img{width:46px;height:46px}
+  .quiz .pick{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .hint{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:23px;font-weight:600;color:var(--ink3)}
+  .hint img{width:30px;height:30px}
+
+  /* cards */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:900px;margin-top:34px}
+  .card{border-radius:30px;padding:26px 24px;text-align:left;background:var(--mist)}
+  .card img{width:62px;height:62px}
+  .card .k{font-size:17px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin-top:12px}
+  .card .v{font-size:27px;font-weight:700;line-height:1.25;margin-top:6px}
+  .card .tag{display:inline-block;margin-top:14px;font-size:19px;font-weight:700;border-radius:99px;padding:6px 14px;background:#fff}
+  .card.dark{background:var(--ink);color:#fff}
+  .card.dark .k{color:#a1a1a6}
+  .card.dark .tag{background:#ff453a;color:#fff}
+  .card .tag.ok{background:#e3f9e5;color:#1b7a2f}
+
+  /* equation */
+  .eq{display:flex;align-items:center;gap:14px;margin-top:34px}
+  .eq > div{border-radius:26px;padding:20px 22px;background:var(--mist);min-width:200px}
+  .eq img{width:64px;height:64px;display:block;margin:0 auto 8px}
+  .eq b{font-size:23px}
+  .eq .op{background:none;min-width:0;padding:0;font-size:46px;font-weight:300;color:var(--ink3)}
+  .eq .res{background:var(--ink);color:#fff}
+
+  /* timeline */
+  .tl{width:880px;margin-top:30px;border-radius:30px;padding:6px 0;text-align:left;background:var(--mist)}
+  .tl .r{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:center;padding:18px 28px;position:relative}
+  .tl .r + .r::before{content:"";position:absolute;top:0;left:28px;right:28px;height:1px;background:rgba(0,0,0,.07)}
+  .tl img{width:56px;height:56px}
+  .tl .t{font-size:26px;font-weight:600;line-height:1.3}
+  .tl .t small{display:block;font-size:20px;color:var(--ink3);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+  .news{margin-top:18px;width:880px;border-radius:24px;padding:18px 24px;display:flex;gap:16px;align-items:center;text-align:left;font-size:22px;line-height:1.35}
+  .news img{width:48px;height:48px;flex:none}
+
+  /* checklist */
+  .check{width:880px;margin-top:30px;display:flex;flex-direction:column;gap:12px}
+  .check div{display:flex;align-items:center;gap:20px;border-radius:24px;padding:20px 26px;font-size:28px;font-weight:600;text-align:left;background:var(--mist)}
+  .check i{width:40px;height:40px;border-radius:12px;border:3px solid #c7c7cc;background:#fff;flex:none}
+  .check img{width:44px;height:44px;margin-left:auto}
+  .verdict{margin-top:24px;display:inline-flex;align-items:center;gap:12px;border-radius:99px;padding:14px 28px;font-size:25px;font-weight:700;background:var(--ink);color:#fff}
+  .verdict img{width:34px;height:34px}
+
+  /* protection list */
+  .fix{width:880px;margin-top:28px;display:flex;flex-direction:column;gap:12px}
+  .fix > div{display:flex;align-items:center;gap:20px;border-radius:24px;padding:18px 24px;font-size:27px;font-weight:600;text-align:left}
+  .fix img{width:52px;height:52px;flex:none}
+  .fix small{display:block;font-size:20px;font-weight:500;color:var(--ink3);margin-top:2px}
+
+  /* comment + cta */
+  .comment{display:flex;gap:16px;align-items:flex-start;text-align:left;border-radius:28px;padding:22px 26px;width:820px;margin-top:30px}
+  .comment .av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7);flex:none;display:grid;place-items:center}
+  .comment .av img{width:34px;height:34px}
+  .comment b{font-size:22px}.comment p{font-size:27px;margin-top:4px;line-height:1.3}
+  .comment .like{margin-left:auto;align-self:center;width:34px;height:34px}
+  .cta{display:flex;gap:14px;margin-top:28px}
+  .cta div{display:flex;align-items:center;gap:12px;border:1px solid var(--hair);border-radius:99px;padding:13px 26px;font-size:24px;font-weight:600;background:#fff}
+  .cta div.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .cta img{width:32px;height:32px}
+</style>
+</head>
+<body>
+<div class="strip">
+
+<!-- ================= HOOKS ================= -->
+
+<section class="s f-dm" data-out="hooks/hook-1">
+  <div class="warmwash"></div>
+  <img class="st" src="img/1f511.png" style="width:120px;right:110px;top:120px;transform:rotate(14deg)">
+  <img class="st" src="img/1f440.png" style="width:96px;left:110px;top:520px;transform:rotate(-10deg)">
+  <div class="col">
+    <div class="hero" style="width:700px;transform:rotate(-9deg)"><img class="glow" src="photos/cookie-cut.png"><img class="main" src="photos/cookie-cut.png"></div>
+    <div class="eyebrow" style="margin-top:46px">How hackers get in</div>
+    <h1 style="font-size:124px;line-height:.98">Your cookie<br>is the key.</h1>
+    <p class="sub">No password. No 2FA. Just one stolen cookie.</p>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+  <div class="credit">Photo: Evan-Amos, public domain</div>
+</section>
+
+<section class="s f-fraunces" data-out="hooks/hook-2">
+  <div class="warmwash"></div>
+  <img class="st" src="img/1f633.png" style="width:110px;left:120px;top:170px;transform:rotate(-12deg)">
+  <div class="col">
+    <div class="hero" style="width:560px;transform:rotate(8deg)"><img class="glow" src="photos/cookie-cut.png"><img class="main" src="photos/cookie-cut.png"></div>
+    <div class="badge glass" style="left:610px;top:430px;transform:rotate(-4deg)"><img src="img/2705.png">2FA is on</div>
+    <h1 style="margin-top:56px;font-size:98px">Most people think<br>2FA keeps<br>them safe.</h1>
+    <p class="sub">That’s the mistake. <img class="i" src="img/1f36a.png" style="width:34px;height:34px"> Swipe to see why.</p>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+  <div class="credit">Photo: Evan-Amos, public domain</div>
+</section>
+
+<section class="s f-serif" data-out="hooks/hook-3">
+  <img class="st" src="img/1f36a.png" style="width:130px;right:100px;top:150px;transform:rotate(12deg)">
+  <div class="col">
+    <div class="hero photo" style="width:860px;height:540px"><img class="glow" src="photos/kbd-dark.jpg"><img class="main" src="photos/kbd-dark.jpg" style="height:540px"></div>
+    <h1 style="margin-top:48px">They logged in as you.<br><em>Without your password.</em></h1>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+  <div class="credit">Photo: The indian dev, CC BY-SA 4.0</div>
+</section>
+
+<section class="s f-sora" data-out="hooks/hook-4">
+  <div class="warmwash"></div>
+  <img class="st" src="img/1f914.png" style="width:110px;left:120px;top:200px;transform:rotate(-10deg)">
+  <div class="col">
+    <div class="hero" style="width:440px;transform:rotate(-6deg)"><img class="glow" src="photos/cookie-cut.png"><img class="main" src="photos/cookie-cut.png"></div>
+    <div class="eyebrow" style="margin-top:44px">Quick quiz</div>
+    <h1 style="font-size:84px;line-height:1.04">Can a hacker open<br>your account without<br>your password?</h1>
+    <div class="quiz"><div><img src="img/1f633.png">Yes</div><div><img src="img/1f60c.png">No</div></div>
+    <div class="hint">Answer on the next slide <img src="img/1f449.png"></div>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+  <div class="credit">Photo: Evan-Amos, public domain</div>
+</section>
+
+<section class="s f-grotesk" data-out="hooks/hook-5">
+  <img class="st" src="img/1f4e7.png" style="width:220px;left:230px;top:220px;transform:rotate(-10deg)">
+  <img class="st" src="img/1f4fa.png" style="width:220px;right:230px;top:250px;transform:rotate(8deg)">
+  <img class="st" src="img/1f36a.png" style="width:110px;left:485px;top:420px;transform:rotate(-4deg)">
+  <div class="col" style="justify-content:flex-end;bottom:260px">
+    <div class="eyebrow">March 2023</div>
+    <h1 style="font-size:92px;line-height:1.02">One fake email<br>took over Linus<br>Tech Tips.</h1>
+    <p class="sub">The hackers never needed a password.</p>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+</section>
+
+<!-- ================= CAROUSEL 2–9 ================= -->
+
+<section class="s f-tight" data-out="slides/slide-2" data-i="2">
+  <div class="col">
+    <div class="eyebrow">The mistake</div>
+    <h2>2FA guards the door.<br>The cookie is<br>already inside.</h2>
+    <div class="two">
+      <div class="card"><img src="img/1f511.png"><div class="k">When you log in</div><div class="v">Password + 2FA code</div><span class="tag ok">Checked once ✓</span></div>
+      <div class="card dark"><img src="img/1f36a.png"><div class="k">After you log in</div><div class="v">A cookie says “it’s me” for days or weeks</div><span class="tag">Never asked again</span></div>
+    </div>
+    <p class="sub" style="font-size:28px">Steal the cookie, and you skip the door completely.</p>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+</section>
+
+<section class="s f-dm" data-out="slides/slide-3" data-i="3">
+  <div class="warmwash"></div>
+  <img class="st" src="img/1f39f-fe0f.png" style="width:120px;right:120px;top:160px;transform:rotate(12deg)">
+  <div class="col">
+    <div class="hero" style="width:520px;transform:rotate(-8deg)"><img class="glow" src="photos/cookie-cut.png"><img class="main" src="photos/cookie-cut.png"></div>
+    <h2 style="margin-top:40px;font-size:98px">What is a<br>session cookie?</h2>
+    <p class="sub">A tiny file your browser keeps after you log in. Each time you open the site, it shows it: <b>“it’s me, let me in.”</b></p>
+    <div class="chip glass"><img src="img/1f39f-fe0f.png">Like a festival wristband: whoever wears it gets in</div>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+  <div class="credit">Photo: Evan-Amos, public domain</div>
+</section>
+
+<section class="s f-grotesk" data-out="slides/slide-4" data-i="4">
+  <div class="col">
+    <div class="eyebrow">Step 1 · They steal it</div>
+    <h2>4 ways your cookie<br>gets stolen.</h2>
+    <div class="two">
+      <div class="card"><img src="img/1f3ae.png"><div class="v">Cracked games, mods & cheats</div></div>
+      <div class="card"><img src="img/1f4c4.png"><div class="v">Fake PDFs and “sponsor” emails</div></div>
+      <div class="card"><img src="img/1f9e9.png"><div class="v">Shady browser extensions</div></div>
+      <div class="card"><img src="img/1f3a3.png"><div class="v">Fake login pages that copy your session</div></div>
+    </div>
+    <p class="sub" style="font-size:27px">The first three hide <b>info-stealer</b> malware: it copies every cookie in your browser in seconds.</p>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+</section>
+
+<section class="s f-serif" data-out="slides/slide-5" data-i="5">
+  <div class="col">
+    <div class="eyebrow">Step 2 · They paste it</div>
+    <div class="hero photo" style="width:820px;height:400px"><img class="glow" src="photos/code-monitor.jpg"><img class="main" src="photos/code-monitor.jpg" style="height:400px"></div>
+    <h2 style="margin-top:36px">The site thinks<br><em>it’s you.</em></h2>
+    <div class="eq">
+      <div><img src="img/1f310.png"><b>Their browser</b></div>
+      <div class="op">+</div>
+      <div><img src="img/1f36a.png"><b>Your cookie</b></div>
+      <div class="op">=</div>
+      <div class="res"><img src="img/1f608.png"><b>Your account</b></div>
+    </div>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+  <div class="credit">Photo: Markus Spiske, CC0</div>
+</section>
+
+<section class="s f-sora" data-out="slides/slide-6" data-i="6">
+  <div class="col">
+    <div class="eyebrow">It really happens</div>
+    <img src="img/1f4fa.png" style="width:130px;height:130px;filter:drop-shadow(0 20px 26px rgba(0,0,0,.15));margin-bottom:22px">
+    <h2 style="font-size:78px">It happened to<br>Linus Tech Tips.</h2>
+    <div class="tl">
+      <div class="r"><img src="img/1f4e7.png"><div class="t"><small>March 2023</small>A staff member opened a fake sponsor offer</div></div>
+      <div class="r"><img src="img/1f36a.png"><div class="t"><small>Then</small>Hidden malware copied the browser cookies</div></div>
+      <div class="r"><img src="img/1f6a8.png"><div class="t"><small>Same day</small>3 YouTube channels taken over for crypto-scam streams</div></div>
+    </div>
+    <div class="news glass"><img src="img/1f36a.png"><div><b>Operation Cookie Monster:</b> in April 2023, police in many countries shut down Genesis Market, a site that sold stolen cookies. 119 arrests.</div></div>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+</section>
+
+<section class="s f-mono" data-out="slides/slide-7" data-i="7">
+  <div class="col">
+    <div class="eyebrow">Be honest <img class="i" src="img/1f447.png" style="width:30px;height:30px"></div>
+    <h2>Do you do any<br>of these?</h2>
+    <div class="check">
+      <div><i></i>Download cracked games or apps<img src="img/1f3ae.png"></div>
+      <div><i></i>Install extensions you don’t know<img src="img/1f9e9.png"></div>
+      <div><i></i>Open files from strangers<img src="img/1f4c4.png"></div>
+      <div><i></i>Never check your active sessions<img src="img/1f440.png"></div>
+    </div>
+    <div class="verdict"><img src="img/26a0-fe0f.png">One tick = your cookie is at risk</div>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe for the fix →</span></div>
+</section>
+
+<section class="s f-manrope" data-out="slides/slide-8" data-i="8">
+  <div class="warmwash"></div>
+  <div class="col">
+    <div class="hero" style="width:300px;transform:rotate(10deg)"><img class="glow" src="photos/cookie-cut.png"><img class="main" src="photos/cookie-cut.png"></div>
+    <h2 style="margin-top:28px;font-size:80px">Protect your cookie.</h2>
+    <div class="fix">
+      <div class="glass"><img src="img/1f6ab.png"><div>No cracked apps, mods or cheats<small>The #1 way info-stealers spread</small></div></div>
+      <div class="glass"><img src="img/1f9e9.png"><div>Remove extensions you don’t use<small>Fewer extensions, fewer spies</small></div></div>
+      <div class="glass"><img src="img/1f6aa.png"><div>“Log out of all devices” when in doubt<small>It kills every stolen cookie at once</small></div></div>
+      <div class="glass"><img src="img/1f50d.png"><div>Check active sessions every month<small>Instagram, Google, Discord: Settings → Security</small></div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+  <div class="credit">Photo: Evan-Amos, public domain</div>
+</section>
+
+<section class="s f-dm" data-out="slides/slide-9" data-i="9">
+  <div class="warmwash"></div>
+  <img class="st" src="img/1f6e1-fe0f.png" style="width:110px;right:130px;top:150px;transform:rotate(10deg)">
+  <div class="col">
+    <div class="hero" style="width:420px;transform:rotate(-8deg)"><img class="glow" src="photos/cookie-cut.png"><img class="main" src="photos/cookie-cut.png"></div>
+    <h2 style="margin-top:34px;font-size:92px">Guard your cookie<br>like your password.</h2>
+    <div class="comment glass">
+      <div class="av"><img src="img/1f36a.png"></div>
+      <div><b>riyad__31mh</b><p>Comment <img class="i" src="img/1f36a.png" style="width:30px;height:30px"> if you’re checking your sessions tonight</p></div>
+      <img class="like" src="img/2764-fe0f.png">
+    </div>
+    <div class="cta">
+      <div class="glass"><img src="img/1f516.png">Save</div>
+      <div class="glass"><img src="img/1f4e4.png">Share</div>
+      <div class="on"><img src="img/2795.png">Follow</div>
+    </div>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span></div>
+  <div class="credit">Photo: Evan-Amos, public domain</div>
+</section>
+
+</div>
+<script>
+  document.querySelectorAll('.s').forEach(s => {
+    const i = +(s.dataset.i || 1), d = document.createElement('div');
+    d.className = 'dots';
+    d.innerHTML = Array.from({length: 9}, (_, j) => `<i class="${j + 1 === i ? 'on' : ''}"></i>`).join('');
+    s.appendChild(d);
+  });
+</script>
+</body>
+</html>

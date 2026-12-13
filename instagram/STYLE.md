@@ -32,6 +32,16 @@ Applies to every new Instagram post unless the owner asks otherwise.
 - Language can switch per post (post 3 is in English: LTR layout, "Swipe →").
 - Reference: `email-footprint-post/post.html`.
 
+## House style v2 — "Object Hero" (owner's pick, 2026-12-13; replaces the Keynote-white look for new posts)
+Master reference: `instagram/cookie-heist-post/`. The owner chose option 2 from `instagram/style-options/`.
+- **White page**, one **real photo object** as the hero (a cut-out on transparent background, or a rounded photo card), with a **warm blur glow of the same image** behind it (`.hero .glow`: blur 70px, saturate 1.9, opacity .6) and a soft warm wash.
+- **Big headline**, a different font on every slide (DM Serif Display, Fraunces, Instrument Serif, Sora, Space Grotesk, Inter Tight, JetBrains Mono, Manrope). Body text in Inter.
+- **Apple emoji as stickers**: floating, slightly rotated, soft drop shadow.
+- **Interactive pieces** on several slides: quiz buttons (Yes / No + "Answer on the next slide"), a "Be honest" checklist with empty boxes, an equation (A + B = result), an Instagram-style comment bubble ("Comment 🍪 if…"), Save / Share / Follow.
+- Glass chips and badges (`.glass`) on top of the photo glow.
+- Footer: `riyad__31mh · Swipe →`, progress dots, and a small photo credit bottom-right.
+- Real photos only (Wikimedia Commons: CC0, CC BY, CC BY-SA, public domain), credited. Never AI images.
+
 ## Account direction (owner feedback, latest — overrides earlier notes)
 - **Niche (since 2026-12-13): cybersecurity and reverse engineering.** How attacks really worked, how experts read malware and apps without source code, tools (Ghidra, debuggers), CTFs, how to start learning. Educational and defensive: explain how things work, never step-by-step instructions for attacking real targets. The owner no longer wants people/founder stories.
 - (Earlier niche, paused: technology and money / founder stories.)
