@@ -24,7 +24,7 @@ Language alternates: if the last finished post was Arabic, the next one is Engli
 - [x] Sam Altman and OpenAI: from nonprofit to a giant valuation: `sam-altman-post/` (en, 2026-11-21)
 - [x] Larry Page and Sergey Brin: the Stanford project that became Google: `google-founders-post/` (en, 2026-11-22)
 - [x] Bill Gates: Harvard dropout to Microsoft: `bill-gates-post/` (en, 2026-11-23)
-- [ ] Satya Nadella: how Microsoft became a trillion-dollar company again
+- [x] Satya Nadella: how Microsoft became a trillion-dollar company again: `satya-nadella-post/` (en, 2026-12-13)
 - [ ] Jack Ma: rejected many times, then built Alibaba
 - [ ] Tim Cook: running Apple after Steve Jobs
 - [ ] Brian Chesky: selling cereal to save Airbnb
