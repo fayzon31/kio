@@ -16,6 +16,7 @@ Language alternates: if the last finished post was Arabic, the next one is Engli
 - [x] How AI and algorithms work: `ai-explained-post/` (en, 2026-11-13)
 
 ## Queue (cybersecurity & reverse engineering, English) — CURRENT
+- [x] How they hack you without your password: session cookie hijacking (single image): `session-cookies-post/` (en, 2026-12-13)
 - [x] Reverse engineering: reading an app without its source code (WannaCry kill switch): `reverse-engineering-post/` (en, 2026-12-13)
 - [ ] Stuxnet: the code that broke real machines
 - [ ] Ghidra: the NSA tool anyone can download
