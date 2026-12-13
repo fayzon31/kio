@@ -15,7 +15,29 @@ Language alternates: if the last finished post was Arabic, the next one is Engli
 
 - [x] How AI and algorithms work: `ai-explained-post/` (en, 2026-11-13)
 
-## Queue (tech + money, English)
+## Queue (cybersecurity & reverse engineering, English) — CURRENT
+- [x] Reverse engineering: reading an app without its source code (WannaCry kill switch): `reverse-engineering-post/` (en, 2026-12-13)
+- [ ] Stuxnet: the code that broke real machines
+- [ ] Ghidra: the NSA tool anyone can download
+- [ ] How a debugger lets you watch code run step by step
+- [ ] Buffer overflow explained simply (the bug behind decades of hacks)
+- [ ] Zero-day: what it is and why it sells for millions
+- [ ] Bug bounties: getting paid to find security flaws
+- [ ] CTF competitions: how hackers train legally
+- [ ] How malware hides (packers and obfuscation, explained)
+- [ ] Log4Shell: one line of text that shook the internet
+- [ ] Heartbleed: the bug that leaked server memory
+- [ ] The SolarWinds supply-chain attack
+- [ ] The xz backdoor: how one engineer noticed 0.5 seconds of lag
+- [ ] Phishing kits: how fake login pages are built (and spotted)
+- [ ] How antivirus actually detects malware
+- [ ] Sandboxes and virtual machines: how analysts open malware safely
+- [ ] Assembly language in 60 seconds
+- [ ] How game cheats work, and how anti-cheat fights back
+- [ ] Ransomware gangs: how the business works
+- [ ] How to start in cybersecurity from zero
+
+## Queue (tech + money, English) — paused, the owner changed direction
 - [x] Elon Musk: from Zip2 and PayPal to Tesla and SpaceX: `elon-musk-post/` (en, 2026-11-13)
 - [x] Steve Jobs: fired from Apple, came back and saved it: `steve-jobs-post/` (en, 2026-11-14)
 - [x] Jeff Bezos: from a garage bookstore to Amazon: `jeff-bezos-post/` (en, 2026-11-15)

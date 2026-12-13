@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reverse Engineering</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  /* riyad__31mh house style — "Keynote white". Fonts vary per slide; blur alternates. Tech + money story. */
+  :root{ --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#86868b; --hair:#e5e5ea; --mist:#f5f5f7; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{height:1350px;overflow:hidden;background:#fff}
+  .strip{display:flex;width:max-content}
+  .s{position:relative;width:1080px;height:1350px;flex:none;overflow:hidden;background:#fff;color:var(--ink);
+     font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased;text-align:center}
+  img.e{display:block;object-fit:contain;margin:0 auto;filter:drop-shadow(0 26px 34px rgba(0,0,0,.12))}
+  img.i{display:inline-block;object-fit:contain;vertical-align:-.14em;filter:none}
+  .col{position:absolute;top:0;bottom:150px;left:90px;right:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+  .eyebrow{font-size:25px;font-weight:600;color:var(--ink3);margin-bottom:26px}
+  h1{font-size:92px;line-height:1.04;letter-spacing:-.035em}
+  h2{font-size:80px;line-height:1.06;letter-spacing:-.03em}
+  .sub{font-size:31px;line-height:1.5;color:var(--ink2);max-width:860px;margin-top:24px}
+  .sub b{color:var(--ink);font-weight:600}
+  .gap-e{margin-bottom:34px}
+  .foot{position:absolute;bottom:70px;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;color:var(--ink3);font-size:20px;z-index:3}
+  .foot .h{font-weight:600;color:var(--ink)}
+  .dots{position:absolute;bottom:126px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:3}
+  .dots i{width:7px;height:7px;border-radius:99px;background:#d2d2d7;display:block}
+  .dots i.on{background:var(--ink);width:22px}
+
+  .f-tight h1,.f-tight h2{font-family:"Inter Tight";font-weight:800}
+  .f-serif h1,.f-serif h2{font-family:"Instrument Serif";font-weight:400;letter-spacing:-.02em;font-size:108px;line-height:1}
+  .f-grotesk h1,.f-grotesk h2{font-family:"Space Grotesk";font-weight:700;letter-spacing:-.04em}
+  .f-mono h1,.f-mono h2{font-family:"JetBrains Mono";font-weight:800;letter-spacing:-.05em;font-size:70px;line-height:1.12}
+  .f-fraunces h1,.f-fraunces h2{font-family:"Fraunces";font-weight:800;letter-spacing:-.03em}
+  .f-manrope h1,.f-manrope h2{font-family:"Manrope";font-weight:800;letter-spacing:-.04em}
+  .f-sora h1,.f-sora h2{font-family:"Sora";font-weight:700;letter-spacing:-.045em}
+  .f-dm h1,.f-dm h2{font-family:"DM Serif Display";font-weight:400;letter-spacing:-.02em;font-size:100px}
+
+  .blur .halo{position:absolute;z-index:0;width:860px;height:860px;object-fit:cover;border-radius:50%;filter:blur(100px) saturate(1.2);opacity:.32}
+  .blur .glass{background:rgba(255,255,255,.62)!important;backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 60px rgba(0,0,0,.07)}
+
+  .photo{position:relative;border-radius:30px;overflow:hidden;box-shadow:0 34px 70px rgba(0,0,0,.16);background:var(--mist)}
+  .photo img{display:block;width:100%;height:100%;object-fit:cover}
+  .photo .yr{position:absolute;top:18px;left:18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:99px;padding:6px 16px;font-size:20px;font-weight:700}
+  .credit{font-size:15px;color:var(--ink3);margin-top:12px}
+  .chap{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:22px}
+  .chap span{background:var(--ink);color:#fff;border-radius:99px;padding:5px 14px;letter-spacing:.04em}
+
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:880px;margin-top:32px}
+  .facts > div{background:var(--mist);border-radius:22px;padding:20px 16px;text-align:left}
+  .facts .k{font-size:18px;font-weight:600;color:var(--ink3);letter-spacing:.04em;text-transform:uppercase}
+  .facts .v{font-size:26px;font-weight:700;margin-top:6px;line-height:1.25}
+
+  .tl{width:840px;margin-top:34px;background:var(--mist);border-radius:28px;padding:8px 0;text-align:left}
+  .tl .r{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;padding:20px 30px;position:relative}
+  .tl .r + .r::before{content:"";position:absolute;top:0;left:30px;right:30px;height:1px;background:rgba(0,0,0,.07)}
+  .tl .y{font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
+  .tl .t{font-size:26px;font-weight:500;line-height:1.35}
+
+  .deal{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:34px}
+  .deal > div{background:var(--mist);border-radius:26px;padding:22px 26px;min-width:300px}
+  .deal .k{font-size:19px;font-weight:700;color:var(--ink3);letter-spacing:.05em;text-transform:uppercase}
+  .deal .v{font-family:"Inter Tight";font-weight:800;font-size:58px;letter-spacing:-.04em;margin-top:4px}
+  .deal .arrow{font-size:40px;color:var(--ink3);background:none;min-width:0;padding:0}
+  .deal .dark{background:var(--ink);color:#fff}
+  .deal .dark .k{color:#a1a1a6}
+
+  .launches{display:flex;gap:16px;margin-top:34px}
+  .launches div{width:190px;background:var(--mist);border-radius:24px;padding:20px 10px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .launches img{width:70px;height:70px}
+  .launches b{font-size:24px}
+  .launches small{font-size:19px;color:var(--ink3);font-weight:600}
+  .launches .win{background:var(--ink);color:#fff}
+  .launches .win small{color:#a1a1a6}
+
+  .ladder{width:860px;margin-top:34px;display:flex;flex-direction:column;gap:14px}
+  .ladder .r{display:flex;align-items:baseline;justify-content:space-between;background:var(--mist);border-radius:22px;padding:18px 28px;text-align:left}
+  .ladder .y{font-size:23px;font-weight:600;color:var(--ink3);width:250px}
+  .ladder .v{font-family:"Inter Tight";font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .ladder .r.top{background:var(--ink);color:#fff}
+  .ladder .r.top .y{color:#a1a1a6}
+  .src{font-size:16px;color:var(--ink3);margin-top:18px}
+
+  .lessons{width:860px;margin-top:32px;display:flex;flex-direction:column;gap:14px}
+  .lessons div{display:flex;align-items:center;gap:18px;background:var(--mist);border-radius:22px;padding:20px 26px;font-size:28px;font-weight:600;text-align:left}
+  .lessons .n{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:22px;flex:none}
+  .cta{display:flex;gap:14px;margin-top:36px}
+  .cta div{display:flex;align-items:center;gap:12px;border:1px solid var(--hair);border-radius:99px;padding:13px 26px;font-size:24px;font-weight:600;background:#fff}
+  .cta div.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .cta img{width:32px;height:32px}
+
+  
+  .code{width:880px;margin-top:34px;background:var(--mist);border-radius:28px;padding:26px 32px;text-align:left;font-family:"JetBrains Mono",monospace;font-size:25px;line-height:1.6;color:var(--ink)}
+  .code .lab{font-family:"Inter";font-size:17px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+  .code .row + .row{margin-top:18px;padding-top:18px;border-top:1px solid rgba(0,0,0,.07)}
+  .code .c{color:var(--ink3)}
+  .code .k{font-weight:800}
+  .code.dark{background:var(--ink);color:#f5f5f7}
+  .code.dark .c{color:#8e8e93}
+  .code.dark .lab{color:#a1a1a6}
+  .note{font-size:16px;color:var(--ink3);margin-top:14px}
+  .pipe{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:36px}
+  .pipe > div{background:var(--mist);border-radius:24px;padding:20px 24px;min-width:240px}
+  .pipe .k{font-size:18px;font-weight:700;color:var(--ink3);letter-spacing:.05em;text-transform:uppercase}
+  .pipe .v{font-family:"JetBrains Mono";font-weight:700;font-size:24px;margin-top:6px}
+  .pipe .ar{background:none;min-width:0;padding:0;font-size:34px;color:var(--ink3)}
+  .back{margin-top:16px;display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:99px;padding:12px 26px;font-size:24px;font-weight:700}
+  </style>
+</head>
+<body>
+<div class="strip">
+
+<section class="s f-tight blur" data-out="hooks/hook-1">
+  <img class="halo" src="img/1f9a0.png" style="left:110px;top:120px">
+  <div class="col">
+    <div class="eyebrow">Cybersecurity</div>
+    <img class="e gap-e" src="img/1f9a0.png" style="width:190px;height:190px">
+    <h1>A $10 domain<br>stopped a global<br>cyberattack.</h1>
+    <p class="sub">The off switch was hidden inside the malware’s own code.</p>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+</section>
+
+<section class="s f-serif" data-out="hooks/hook-2">
+  <div class="col">
+    <div class="eyebrow">Reverse engineering</div>
+    <img class="e gap-e" src="img/1f50d.png" style="width:190px;height:190px">
+    <h1>You can read an app<br><em>without its source code.</em></h1>
+    <p class="sub">Experts do it every day. It’s called <b>reverse engineering</b>.</p>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+</section>
+
+<section class="s f-grotesk blur" data-out="hooks/hook-3">
+  <img class="halo" src="img/1f511.png" style="left:110px;top:120px">
+  <div class="col">
+    <div class="eyebrow">May 2017</div>
+    <h1 style="font-size:84px">One line of code<br>stopped WannaCry.</h1>
+    <div class="code glass" style="margin-top:40px">
+      <div class="lab">Simplified illustration</div>
+      <div><span class="k">if</span> (website_exists(<span class="c">"iuqerfsodp9ifjaposdfj…com"</span>))</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">stop</span>(); <span class="c">// someone registered it</span></div>
+      <div>spread_to_next_computer();</div>
+    </div>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+</section>
+
+<section class="s f-fraunces" data-out="hooks/hook-4">
+  <div class="col">
+    <div class="eyebrow">Cybersecurity</div>
+    <img class="e gap-e" src="img/1f575-fe0f.png" style="width:190px;height:190px">
+    <h1>The NSA gave away<br>its code-cracking<br>tool for free.</h1>
+    <p class="sub">Its name is <b>Ghidra</b>. Anyone can download it.</p>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+</section>
+
+<section class="s f-manrope blur" data-out="hooks/hook-5">
+  <img class="halo" src="img/1f510.png" style="left:110px;top:120px">
+  <div class="col">
+    <div class="eyebrow">Reverse engineering</div>
+    <img class="e gap-e" src="img/1f510.png" style="width:190px;height:190px">
+    <h1>Most people think<br>an app’s code<br>is secret.</h1>
+    <p class="sub">That’s the mistake. Here’s how experts read <b>any&nbsp;program</b>.</p>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+</section>
+
+<!-- ================== CAROUSEL SLIDES 2–9 ================== -->
+
+<section class="s f-serif" data-out="slides/slide-2" data-i="2">
+  <div class="col">
+    <div class="eyebrow">The mistake</div>
+    <img class="e gap-e" src="img/1f9e9.png" style="width:150px;height:150px">
+    <h2>Compiled doesn’t<br>mean hidden.</h2>
+    <p class="sub">An app ships as <b>machine code</b>: numbers the processor reads. Hard for humans, but not secret. Turning it back into something readable is <b>reverse engineering</b>.</p>
+    <div class="pipe">
+      <div><div class="k">Developer writes</div><div class="v">source code</div></div>
+      <div class="ar">→</div>
+      <div><div class="k">You download</div><div class="v">machine code</div></div>
+    </div>
+    <div class="back">← Reverse engineering reads it back</div>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+</section>
+
+<section class="s f-mono blur" data-out="slides/slide-3" data-i="3">
+  <img class="halo" src="img/2699-fe0f.png" style="left:110px;top:120px">
+  <div class="col">
+    <div class="chap"><span>Chapter 1</span>How it works</div>
+    <h2>Three ways to<br>see one program.</h2>
+    <div class="code glass">
+      <div class="row"><div class="lab">1 · Raw bytes (what the file holds)</div>55 48 89 E5 89 7D FC</div>
+      <div class="row"><div class="lab">2 · Assembly (each CPU step)</div>push rbp<br>mov&nbsp; rbp, rsp<br>mov&nbsp; [rbp-4], edi</div>
+      <div class="row"><div class="lab">3 · Pseudo-code (a tool guesses the logic)</div><span class="k">int</span> check(<span class="k">int</span> key) { … }</div>
+    </div>
+    <p class="note">Illustration: the first bytes of a typical 64-bit function.</p>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+</section>
+
+<section class="s f-fraunces" data-out="slides/slide-4" data-i="4">
+  <div class="col">
+    <div class="chap"><span>Chapter 2</span>The tools</div>
+    <img class="e gap-e" src="img/1f6e0-fe0f.png" style="width:150px;height:150px">
+    <h2>What the experts<br>actually use.</h2>
+    <div class="tl" style="margin-top:30px">
+      <div class="r"><div class="y">Ghidra</div><div class="t">Free and open source. Released by the NSA in March 2019</div></div>
+      <div class="r"><div class="y">IDA Pro</div><div class="t">The long-time paid industry standard</div></div>
+      <div class="r"><div class="y">x64dbg</div><div class="t">A free debugger: run the code one step at a time and watch it</div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+</section>
+
+<section class="s f-sora blur" data-out="slides/slide-5" data-i="5">
+  <img class="halo" src="img/1f9a0.png" style="left:110px;top:120px">
+  <div class="col">
+    <div class="chap"><span>Chapter 3</span>May 12, 2017</div>
+    <img class="e gap-e" src="img/1f9a0.png" style="width:150px;height:150px">
+    <h2>WannaCry hits<br>the whole world.</h2>
+    <p class="sub">Ransomware locked computers in hospitals, factories and offices, including Britain’s <b>NHS</b> <img class="i" src="img/1f3e5.png" style="width:32px;height:32px">, and demanded Bitcoin to unlock them.</p>
+    <div class="facts">
+      <div class="glass"><div class="k">Spread to</div><div class="v">150 countries</div></div>
+      <div class="glass"><div class="k">Ransom</div><div class="v">$300 in Bitcoin</div></div>
+      <div class="glass"><div class="k">Speed</div><div class="v">Within hours</div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+</section>
+
+<section class="s f-grotesk" data-out="slides/slide-6" data-i="6">
+  <div class="col">
+    <div class="chap"><span>Chapter 4</span>The kill switch</div>
+    <img class="e gap-e" src="img/1f511.png" style="width:140px;height:140px">
+    <h2>A 22-year-old<br>read the code.</h2>
+    <p class="sub">Marcus Hutchins saw the malware check a long, strange web address that <b>nobody owned</b>. He registered it for about <b>$10</b>, and WannaCry stopped spreading.</p>
+    <div class="code dark" style="margin-top:30px">
+      <div class="lab">Simplified illustration</div>
+      <div><span class="k">if</span> (website_exists(<span class="c">"iuqerfsodp9ifjaposdfj…com"</span>))</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">stop</span>();</div>
+    </div>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+</section>
+
+<section class="s f-manrope blur" data-out="slides/slide-7" data-i="7">
+  <img class="halo" src="img/1f6e1-fe0f.png" style="left:110px;top:120px">
+  <div class="col">
+    <div class="chap"><span>Chapter 5</span>Who uses it</div>
+    <img class="e gap-e" src="img/1f6e1-fe0f.png" style="width:150px;height:150px">
+    <h2>It’s a defender’s<br>superpower.</h2>
+    <div class="lessons">
+      <div class="glass"><img class="i" src="img/1f9a0.png" style="width:44px;height:44px">Malware analysts stop attacks</div>
+      <div class="glass"><img class="i" src="img/1f41b.png" style="width:44px;height:44px">Bug hunters find flaws for rewards</div>
+      <div class="glass"><img class="i" src="img/1f4bb.png" style="width:44px;height:44px">Developers fix old software</div>
+    </div>
+    <p class="note">Only on software you own or have permission to test.</p>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+</section>
+
+<section class="s f-dm" data-out="slides/slide-8" data-i="8">
+  <div class="col">
+    <div class="eyebrow">Want to learn it? <img class="i" src="img/1f4da.png" style="width:30px;height:30px"></div>
+    <h2>Where to start.</h2>
+    <div class="ladder">
+      <div class="r"><span class="y">Step 1</span><span class="v" style="font-size:34px;letter-spacing:-.02em">Learn C and memory</span></div>
+      <div class="r"><span class="y">Step 2</span><span class="v" style="font-size:34px;letter-spacing:-.02em">Basic x86 assembly</span></div>
+      <div class="r"><span class="y">Step 3</span><span class="v" style="font-size:34px;letter-spacing:-.02em">Open your own app in Ghidra</span></div>
+      <div class="r top"><span class="y">Step 4</span><span class="v" style="font-size:34px;letter-spacing:-.02em">Practice legal CTFs <img class="i" src="img/1f3c1.png" style="width:36px;height:36px"></span></div>
+    </div>
+    <p class="src">CTF = Capture the Flag: legal hacking challenges made for practice.</p>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
+</section>
+
+<section class="s f-tight blur" data-out="slides/slide-9" data-i="9">
+  <img class="halo" src="img/1f511.png" style="left:110px;top:120px">
+  <div class="col">
+    <div class="eyebrow">Remember this</div>
+    <h2>Every program<br>can be read. <img class="i" src="img/1f50d.png" style="width:66px;height:66px"></h2>
+    <div class="lessons">
+      <div class="glass"><span class="n">1</span>Compiled code is not secret code</div>
+      <div class="glass"><span class="n">2</span>Reading malware is how attacks get stopped</div>
+      <div class="glass"><span class="n">3</span>Build apps as if someone will read them</div>
+    </div>
+    <div class="cta">
+      <div class="glass"><img src="img/1f516.png">Save</div>
+      <div class="glass"><img src="img/1f4e4.png">Share</div>
+      <div class="on"><img src="img/2795.png">Follow</div>
+    </div>
+  </div>
+  <div class="foot"><span class="h">riyad__31mh</span></div>
+</section>
+
+</div>
+<script>
+  document.querySelectorAll('.s').forEach(s => {
+    const i = +(s.dataset.i || 1), d = document.createElement('div');
+    d.className = 'dots';
+    d.innerHTML = Array.from({length: 9}, (_, j) => `<i class="${j + 1 === i ? 'on' : ''}"></i>`).join('');
+    s.appendChild(d);
+  });
+</script>
+</body>
+</html>

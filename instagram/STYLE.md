@@ -33,7 +33,8 @@ Applies to every new Instagram post unless the owner asks otherwise.
 - Reference: `email-footprint-post/post.html`.
 
 ## Account direction (owner feedback, latest — overrides earlier notes)
-- **Niche: technology and money/finance.** Stories of tech founders and companies, how money moves in tech, big tech numbers. **Not** cybersecurity or protection tips.
+- **Niche (since 2026-12-13): cybersecurity and reverse engineering.** How attacks really worked, how experts read malware and apps without source code, tools (Ghidra, debuggers), CTFs, how to start learning. Educational and defensive: explain how things work, never step-by-step instructions for attacking real targets. The owner no longer wants people/founder stories.
+- (Earlier niche, paused: technology and money / founder stories.)
 - **Language: English** by default.
 - **Format:** story carousels of up to 9–10 slides told in chapters (Chapter 1, 2…), facts with years, and a money slide with real numbers and sources.
 - **Real photos:** use freely licensed photos (Wikimedia Commons: CC BY, CC BY-SA, CC0, public domain) found through the en.wikipedia API (`prop=imageinfo&iiprop=url|extmetadata`). Put a credit line under each photo (author and licence). Never use copyrighted press or family photos; if childhood photos are not freely licensed, tell the owner and use places from the story instead.
