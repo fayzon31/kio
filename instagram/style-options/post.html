@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Style Options</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  /* 10 candidate looks for @riyad__31mh. Same cover message, real photos, blur. */
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{height:1350px;overflow:hidden;background:#fff}
+  .strip{display:flex;width:max-content}
+  .s{position:relative;width:1080px;height:1350px;flex:none;overflow:hidden;font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased}
+  .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .z{position:relative;z-index:2}
+  .handle{position:absolute;left:0;right:0;bottom:56px;text-align:center;font-size:21px;font-weight:600;z-index:5}
+  .credit{position:absolute;right:28px;bottom:22px;font-size:14px;z-index:5;opacity:.75}
+  .tag{position:absolute;top:36px;left:36px;z-index:9;background:#ff3b30;color:#fff;font:800 26px "Inter";border-radius:99px;padding:8px 20px}
+
+  /* 1 · Glass Night */
+  .o1{background:#000;color:#fff}
+  .o1 .bg{filter:blur(5px) brightness(.75);transform:scale(1.08)}
+  .o1 .card{position:absolute;left:90px;right:90px;top:250px;padding:70px 64px;border-radius:52px;background:rgba(255,255,255,.08);backdrop-filter:blur(34px) saturate(1.4);border:1px solid rgba(255,255,255,.22);box-shadow:0 40px 90px rgba(0,0,0,.45);text-align:center;z-index:2}
+  .o1 .eb{font-size:22px;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.65)}
+  .o1 h1{font-family:"Inter Tight";font-weight:800;font-size:104px;line-height:1;letter-spacing:-.045em;margin-top:30px}
+  .o1 p{font-size:32px;color:rgba(255,255,255,.75);margin-top:28px;line-height:1.45}
+  .o1 .pill{display:inline-block;margin-top:40px;font:500 24px "JetBrains Mono";padding:14px 26px;border-radius:99px;background:rgba(255,200,90,.16);border:1px solid rgba(255,200,90,.4);color:#ffd27a}
+
+  /* 2 · Cookie Hero (white) */
+  .o2{background:#fff;color:#1d1d1f;text-align:center}
+  .o2 .glow{position:absolute;left:120px;top:170px;width:840px;filter:blur(70px) saturate(1.8);opacity:.6}
+  .o2 .ck{position:absolute;left:150px;top:150px;width:780px;transform:rotate(-10deg);filter:drop-shadow(0 50px 60px rgba(120,70,20,.25));z-index:2}
+  .o2 .txt{position:absolute;left:80px;right:80px;top:770px;z-index:3}
+  .o2 .eb{font-size:24px;font-weight:600;color:#86868b}
+  .o2 h1{font-family:"DM Serif Display";font-weight:400;font-size:124px;line-height:.98;letter-spacing:-.02em;margin-top:14px}
+  .o2 p{font-size:31px;color:#6e6e73;margin-top:22px}
+
+  /* 3 · Split */
+  .o3{background:#fff;color:#1d1d1f;text-align:center}
+  .o3 .top{position:absolute;left:0;right:0;top:0;height:690px;overflow:hidden}
+  .o3 .top img{width:100%;height:100%;object-fit:cover}
+  .o3 .fade{position:absolute;left:0;right:0;top:560px;height:180px;backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);background:linear-gradient(rgba(255,255,255,0),#fff);z-index:2}
+  .o3 .chip{position:absolute;left:50%;top:630px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.7);backdrop-filter:blur(20px);border:1px solid #fff;border-radius:99px;padding:14px 30px;font:600 25px "JetBrains Mono";box-shadow:0 20px 50px rgba(0,0,0,.12);white-space:nowrap}
+  .o3 .chip img{width:40px;height:40px}
+  .o3 .txt{position:absolute;left:80px;right:80px;top:770px;z-index:3}
+  .o3 .eb{font-size:24px;font-weight:600;color:#86868b}
+  .o3 h1{font-family:"Space Grotesk";font-weight:700;font-size:96px;line-height:1.02;letter-spacing:-.045em;margin-top:16px}
+  .o3 p{font-size:31px;color:#6e6e73;margin-top:22px}
+
+  /* 4 · Magazine cover */
+  .o4{color:#fff}
+  .o4 .bg{object-position:50% 60%}
+  .o4 .mast{position:absolute;top:56px;left:0;right:0;text-align:center;font-family:"Instrument Serif";font-size:250px;line-height:.9;letter-spacing:-.02em;z-index:3;text-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .o4 .issue{position:absolute;top:300px;left:0;right:0;text-align:center;font-size:22px;font-weight:700;letter-spacing:.2em;z-index:3}
+  .o4 .band{position:absolute;left:0;right:0;bottom:0;height:520px;backdrop-filter:blur(26px);-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%);background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55));z-index:2}
+  .o4 .txt{position:absolute;left:80px;right:80px;bottom:140px;z-index:3}
+  .o4 h1{font-family:"Instrument Serif";font-weight:400;font-size:112px;line-height:.95}
+  .o4 h1 em{font-style:italic}
+  .o4 p{font-size:30px;margin-top:20px;opacity:.9;max-width:760px}
+
+  /* 5 · Terminal */
+  .o5{background:#05070a;color:#e5e5ea}
+  .o5 .bg{filter:blur(14px) brightness(.45) saturate(1.3);transform:scale(1.1)}
+  .o5 .txt{position:absolute;left:80px;right:80px;top:150px;z-index:3;text-align:center}
+  .o5 h1{font-family:"JetBrains Mono";font-weight:800;font-size:76px;line-height:1.12;letter-spacing:-.05em;color:#fff}
+  .o5 h1 span{color:#30d158}
+  .o5 .win{position:absolute;left:90px;right:90px;top:560px;z-index:3;border-radius:30px;background:rgba(20,20,24,.55);backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(0,0,0,.5);overflow:hidden}
+  .o5 .bar{display:flex;gap:10px;padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .o5 .bar i{width:16px;height:16px;border-radius:50%;display:block}
+  .o5 .body{padding:28px 34px 34px;font:500 27px/1.75 "JetBrains Mono"}
+  .o5 .g{color:#30d158}.o5 .r{color:#ff453a}.o5 .d{color:#8e8e93}.o5 .y{color:#ffd60a}
+
+  /* 6 · Bento */
+  .o6{background:#f5f5f7;color:#1d1d1f}
+  .o6 .grid{position:absolute;left:44px;right:44px;top:44px;bottom:130px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.25fr 1fr 1fr;gap:16px}
+  .o6 .t{border-radius:36px;overflow:hidden;position:relative;background:#fff}
+  .o6 .t img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .o6 .hero{grid-column:1 / 3;background:#1d1d1f;color:#fff;padding:54px;display:flex;flex-direction:column;justify-content:flex-end}
+  .o6 .hero img.ph{opacity:.55;filter:blur(2px)}
+  .o6 .hero h1{position:relative;font-family:"Sora";font-weight:700;font-size:92px;line-height:1;letter-spacing:-.05em}
+  .o6 .hero .eb{position:relative;font-size:22px;font-weight:700;letter-spacing:.12em;opacity:.7;margin-bottom:18px}
+  .o6 .lab{position:absolute;left:18px;bottom:18px;right:18px;background:rgba(255,255,255,.62);backdrop-filter:blur(18px);border-radius:22px;padding:14px 18px;font-size:23px;font-weight:700}
+  .o6 .stat{padding:34px;display:flex;flex-direction:column;justify-content:center}
+  .o6 .stat b{font-family:"Sora";font-size:88px;letter-spacing:-.05em;line-height:1}
+  .o6 .stat span{font-size:24px;color:#6e6e73;margin-top:10px;font-weight:600}
+  .o6 .dark{background:#1d1d1f;color:#fff}.o6 .dark span{color:#a1a1a6}
+
+  /* 7 · Photo inside type */
+  .o7{background:#0b0b0d;color:#fff;text-align:center}
+  .o7 .bg{filter:blur(40px) brightness(.35);transform:scale(1.2)}
+  .o7 .big{position:absolute;left:0;right:0;top:150px;z-index:3;font-family:"Inter Tight";font-weight:900;font-size:268px;line-height:.86;letter-spacing:-.06em;background:url(photos/cookies-board.jpg) center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 20px 40px rgba(0,0,0,.4))}
+  .o7 .big2{background-image:url(photos/cookie-cc0.jpg);background-position:50% 40%}
+  .o7 .txt{position:absolute;left:90px;right:90px;top:900px;z-index:3}
+  .o7 h2{font-family:"Inter Tight";font-weight:700;font-size:56px;letter-spacing:-.03em;line-height:1.08}
+  .o7 p{font-size:28px;color:rgba(255,255,255,.65);margin-top:20px}
+
+  /* 8 · Case file */
+  .o8{background:#efe9df;color:#1d1d1f}
+  .o8 .bg{filter:blur(22px) brightness(1.05) saturate(.7);opacity:.5;transform:scale(1.1)}
+  .o8 .pol{position:absolute;background:#fff;padding:18px 18px 64px;box-shadow:0 30px 60px rgba(0,0,0,.22);z-index:3}
+  .o8 .pol img{display:block;width:100%;height:100%;object-fit:cover}
+  .o8 .pol b{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:"Fraunces";font-style:italic;font-weight:600;font-size:26px}
+  .o8 .tape{position:absolute;width:140px;height:40px;background:rgba(255,230,150,.75);top:-18px;left:50%;transform:translateX(-50%) rotate(-4deg)}
+  .o8 .stamp{position:absolute;top:70px;left:70px;z-index:4;border:5px solid #d70015;color:#d70015;font:800 34px "Inter";letter-spacing:.12em;padding:8px 20px;transform:rotate(-8deg);border-radius:10px}
+  .o8 .txt{position:absolute;left:80px;right:80px;bottom:150px;z-index:4}
+  .o8 .eb{font-size:22px;font-weight:700;letter-spacing:.16em;color:#48484a}
+  .o8 h1{font-family:"Fraunces";font-weight:800;font-size:96px;line-height:.98;letter-spacing:-.035em;margin-top:12px}
+  .o8 p{font-size:29px;color:#6e6e73;margin-top:16px}
+
+  /* 9 · Aurora */
+  .o9{background:#000;color:#fff;text-align:center}
+  .o9 .bg{filter:blur(90px) saturate(2.2) brightness(.9);transform:scale(1.4)}
+  .o9 .ring{position:absolute;left:290px;top:150px;width:500px;height:500px;border-radius:50%;overflow:hidden;z-index:3;box-shadow:0 0 0 14px rgba(255,255,255,.12),0 0 120px rgba(255,180,80,.55)}
+  .o9 .ring img{width:100%;height:100%;object-fit:cover;object-position:45% 55%;transform:scale(1.25)}
+  .o9 .txt{position:absolute;left:80px;right:80px;top:740px;z-index:3}
+  .o9 h1{font-family:"Sora";font-weight:700;font-size:98px;line-height:1;letter-spacing:-.05em}
+  .o9 .chips{display:flex;justify-content:center;gap:14px;margin-top:40px}
+  .o9 .chips div{background:rgba(255,255,255,.12);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:14px 26px;font-size:25px;font-weight:600}
+
+  /* 10 · Lock screen */
+  .o10{background:#000;color:#fff;text-align:center}
+  .o10 .bg{filter:blur(10px) brightness(.6);transform:scale(1.1)}
+  .o10 .date{position:absolute;top:110px;left:0;right:0;font-size:32px;font-weight:600;z-index:3;opacity:.9}
+  .o10 .time{position:absolute;top:140px;left:0;right:0;font-family:"Sora";font-weight:600;font-size:230px;letter-spacing:-.04em;z-index:3;line-height:1.1}
+  .o10 .stack{position:absolute;left:70px;right:70px;top:490px;z-index:3;display:flex;flex-direction:column;gap:14px}
+  .o10 .n{display:flex;gap:20px;align-items:center;text-align:left;background:rgba(255,255,255,.16);backdrop-filter:blur(30px) saturate(1.5);border:1px solid rgba(255,255,255,.18);border-radius:34px;padding:22px 26px}
+  .o10 .n img{width:64px;height:64px;border-radius:16px;background:#fff;padding:8px}
+  .o10 .n b{font-size:24px}.o10 .n small{display:block;font-size:24px;opacity:.85;margin-top:4px;font-weight:400}
+  .o10 .n .when{margin-left:auto;font-size:20px;opacity:.6;align-self:flex-start}
+  .o10 .txt{position:absolute;left:80px;right:80px;bottom:150px;z-index:3}
+  .o10 h1{font-family:"Inter Tight";font-weight:800;font-size:84px;line-height:1.02;letter-spacing:-.045em}
+  .o10 p{font-size:29px;opacity:.75;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="strip">
+
+<!-- 1 -->
+<section class="s o1" data-out="options/option-01">
+  <div class="tag">1</div>
+  <img class="bg" src="photos/kbd-dark.jpg">
+  <div class="card">
+    <div class="eb">CYBERSECURITY</div>
+    <h1>They don’t need your password.</h1>
+    <p>They steal your session cookie, the file that keeps you logged in.</p>
+    <div class="pill">🍪 session_id = 8f3a…c91</div>
+  </div>
+  <div class="handle" style="color:#fff">riyad__31mh · Swipe →</div>
+  <div class="credit" style="color:#fff">Photo: The indian dev, CC BY-SA 4.0</div>
+</section>
+
+<!-- 2 -->
+<section class="s o2" data-out="options/option-02">
+  <div class="tag">2</div>
+  <img class="glow" src="photos/cookie-cut.png">
+  <img class="ck" src="photos/cookie-cut.png">
+  <div class="txt">
+    <div class="eb">How hackers get in</div>
+    <h1>Your cookie<br>is the key.</h1>
+    <p>No password. No 2FA. Just one stolen cookie.</p>
+  </div>
+  <div class="handle" style="color:#1d1d1f">riyad__31mh · Swipe →</div>
+  <div class="credit">Photo: Evan-Amos, public domain</div>
+</section>
+
+<!-- 3 -->
+<section class="s o3" data-out="options/option-03">
+  <div class="tag">3</div>
+  <div class="top"><img src="photos/code-monitor.jpg"></div>
+  <div class="fade"></div>
+  <div class="chip"><img src="img/1f36a.png">session_id = 8f3a…c91</div>
+  <div class="txt">
+    <div class="eb">Session hijacking</div>
+    <h1>They don’t need<br>your password.</h1>
+    <p>One copied cookie opens your whole account.</p>
+  </div>
+  <div class="handle" style="color:#1d1d1f">riyad__31mh · Swipe →</div>
+  <div class="credit">Photo: Markus Spiske, CC0</div>
+</section>
+
+<!-- 4 -->
+<section class="s o4" data-out="options/option-04">
+  <div class="tag">4</div>
+  <img class="bg" src="photos/cookie-cc0.jpg">
+  <div class="mast">HACKED</div>
+  <div class="issue">NO. 01 · CYBERSECURITY</div>
+  <div class="band"></div>
+  <div class="txt">
+    <h1>The <em>cookie</em><br>heist.</h1>
+    <p>How they open your account without ever knowing your password.</p>
+  </div>
+  <div class="handle" style="color:#fff">riyad__31mh · Swipe →</div>
+  <div class="credit" style="color:#fff">Photo: Andy Li, CC0</div>
+</section>
+
+<!-- 5 -->
+<section class="s o5" data-out="options/option-05">
+  <div class="tag">5</div>
+  <img class="bg" src="photos/code-colorful.jpg">
+  <div class="txt"><h1>No password.<br>No 2FA.<br><span>Just a cookie.</span></h1></div>
+  <div class="win">
+    <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+    <div class="body">
+      <div><span class="d">›</span> login <span class="g">✓ ok</span></div>
+      <div><span class="d">›</span> cookie <span class="y">session_id=8f3a…c91</span></div>
+      <div><span class="d">›</span> copied by <span class="r">free_game_crack.exe</span></div>
+      <div><span class="d">›</span> 2FA <span class="r">skipped</span></div>
+      <div><span class="d">›</span> account <span class="r">open</span><span class="d"> ▍</span></div>
+    </div>
+  </div>
+  <div class="handle" style="color:#fff">riyad__31mh · Swipe →</div>
+  <div class="credit" style="color:#fff">Photo: Ilya Pavlov, CC0 · illustration</div>
+</section>
+
+<!-- 6 -->
+<section class="s o6" data-out="options/option-06">
+  <div class="tag">6</div>
+  <div class="grid">
+    <div class="t hero"><img class="ph" src="photos/kbd-dark.jpg"><div class="eb">SESSION HIJACKING</div><h1>They don’t need<br>your password.</h1></div>
+    <div class="t"><img class="ph" src="photos/cookies-board.jpg"><div class="lab">🍪 A cookie = “it’s you”</div></div>
+    <div class="t stat dark"><b>0</b><span>passwords needed</span></div>
+    <div class="t stat"><b>2FA</b><span>skipped completely</span></div>
+    <div class="t"><img class="ph" src="photos/padlock-chain.jpg"><div class="lab">🔓 Your account, open</div></div>
+  </div>
+  <div class="handle" style="color:#1d1d1f">riyad__31mh · Swipe →</div>
+  <div class="credit">Photos: The indian dev, Mshuang2, Lacz02</div>
+</section>
+
+<!-- 7 -->
+<section class="s o7" data-out="options/option-07">
+  <div class="tag">7</div>
+  <img class="bg" src="photos/kbd-dark.jpg">
+  <div class="big">THE<br>COOKIE<br><span class="big big2" style="position:static;display:inline-block">HEIST</span></div>
+  <div class="txt">
+    <h2>They don’t need your password.<br>They take your session.</h2>
+    <p>How it works, and how to stop it →</p>
+  </div>
+  <div class="handle" style="color:#fff">riyad__31mh</div>
+  <div class="credit" style="color:#fff">Photos: Mshuang2, Andy Li (CC0)</div>
+</section>
+
+<!-- 8 -->
+<section class="s o8" data-out="options/option-08">
+  <div class="tag">8</div>
+  <img class="bg" src="photos/kbd-backlit.jpg">
+  <div class="stamp">CASE FILE</div>
+  <div class="pol" style="left:90px;top:190px;width:370px;height:400px;transform:rotate(-6deg)"><div class="tape"></div><img src="photos/cookie-cut.png" style="object-fit:contain;background:#fff;padding:20px"><b>Exhibit A: the cookie</b></div>
+  <div class="pol" style="left:610px;top:150px;width:370px;height:400px;transform:rotate(5deg)"><div class="tape"></div><img src="photos/kbd-backlit.jpg"><b>Exhibit B: your laptop</b></div>
+  <div class="pol" style="left:420px;top:540px;width:330px;height:320px;transform:rotate(-2deg)"><div class="tape"></div><img src="photos/padlock-chain.jpg"><b>Exhibit C: 2FA</b></div>
+  <div class="txt">
+    <div class="eb">HOW THEY GOT IN</div>
+    <h1>No password<br>was stolen.</h1>
+    <p>The hacker only needed one small file.</p>
+  </div>
+  <div class="handle">riyad__31mh · Swipe →</div>
+  <div class="credit">Photos: Evan-Amos, Markus Petritz, Lacz02</div>
+</section>
+
+<!-- 9 -->
+<section class="s o9" data-out="options/option-09">
+  <div class="tag">9</div>
+  <img class="bg" src="photos/code-colorful.jpg">
+  <div class="ring"><img src="photos/cookie-cc0.jpg"></div>
+  <div class="txt">
+    <h1>They don’t need<br>your password.</h1>
+    <div class="chips"><div>🔑 No password</div><div>📵 No 2FA</div><div>🍪 Just a cookie</div></div>
+  </div>
+  <div class="handle" style="color:#fff">riyad__31mh · Swipe →</div>
+  <div class="credit" style="color:#fff">Photos: Ilya Pavlov, Andy Li (CC0)</div>
+</section>
+
+<!-- 10 -->
+<section class="s o10" data-out="options/option-10">
+  <div class="tag">10</div>
+  <img class="bg" src="photos/padlock.jpg">
+  <div class="date">Sunday, December 13</div>
+  <div class="time">3:07</div>
+  <div class="stack">
+    <div class="n"><img src="img/26a0-fe0f.png"><div><b>New login to your account</b><small>Windows · Chrome · location unknown</small></div><span class="when">now</span></div>
+    <div class="n"><img src="img/1f513.png"><div><b>2FA was not asked</b><small>The session was already “trusted”</small></div><span class="when">now</span></div>
+  </div>
+  <div class="txt">
+    <h1>You never gave<br>them your password.</h1>
+    <p>They copied your session cookie instead.</p>
+  </div>
+  <div class="handle" style="color:#fff">riyad__31mh · Swipe →</div>
+  <div class="credit" style="color:#fff">Photo: Estormiz, CC0 · illustration</div>
+</section>
+
+</div>
+</body>
+</html>

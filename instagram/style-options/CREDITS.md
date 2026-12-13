@@ -1,0 +1,14 @@
+# Photo credits (all from Wikimedia Commons)
+- kbd-dark.jpg — "Keyboard in dark" by The indian dev, CC BY-SA 4.0
+- cookie-pd.jpg / cookie-cut.png — "Choc-Chip-Cookie" by Evan-Amos, public domain
+- cookie-cc0.jpg — Andy Li, CC0
+- cookies-board.jpg — Mshuang2, CC0
+- code-monitor.jpg — Markus Spiske, CC0
+- code-colorful.jpg — Ilya Pavlov, CC0
+- code-css.jpg — Sai Kiran Anagani, CC0
+- digital-bg.jpg — Smile_Eh, CC0
+- kbd-backlit.jpg — Markus Petritz, CC0
+- kbd-cc0.jpg — Gre123gr, CC0
+- padlock.jpg — Estormiz, CC0
+- padlock-chain.jpg — Lacz02, CC BY-SA 4.0
+- locks-paris.jpg — Jebulon, CC0
