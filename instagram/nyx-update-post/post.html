@@ -119,38 +119,87 @@
   .cta div.on{background:var(--ink);color:#fff;border-color:var(--ink)}
   .cta img{width:32px;height:32px}
 
-  .coolwash{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 30%,rgba(120,130,255,.16),transparent 70%);z-index:0}
-  /* Nyx mascot, drawn from the brand video */
-  .nyx{position:relative;flex:none;border-radius:50%;background:radial-gradient(circle at 34% 28%,#5a5a60 0%,#1a1a1c 42%,#050505 75%);box-shadow:0 40px 80px rgba(0,0,0,.28), inset -14px -20px 40px rgba(0,0,0,.6)}
-  .nyx::before{content:"";position:absolute;inset:8%;border-radius:50%;background:#2a2a40;filter:blur(60px);opacity:.0}
-  .nyx .e{position:absolute;top:40%;width:13%;height:20%;border-radius:50%;background:#fff;box-shadow:0 0 18px rgba(255,255,255,.55)}
+  .coolwash{position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 28%,rgba(120,130,255,.17),transparent 70%),radial-gradient(50% 30% at 85% 90%,rgba(200,140,255,.10),transparent 70%);z-index:0}
+  .dotgrid{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.07) 1.4px,transparent 1.6px);background-size:34px 34px;-webkit-mask-image:radial-gradient(70% 55% at 50% 40%,#000 0%,transparent 80%);z-index:0}
+
+  /* ---------- motion (5 s loop; every loop period divides 5 s) ---------- */
+  .up{animation:up .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+  @keyframes up{from{opacity:0;translate:0 46px}to{opacity:1;translate:0 0}}
+  .pop{animation:pop .75s cubic-bezier(.3,1.6,.5,1) var(--d,0s) both}
+  @keyframes pop{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+  .st{animation:pop .75s cubic-bezier(.3,1.6,.5,1) var(--d,.5s) both,bob 2.5s ease-in-out infinite}
+  @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -16px}}
+  .float{animation:bob 2.5s ease-in-out infinite}
+
+  /* Nyx mascot, drawn after the brand video */
+  .nyxwrap{position:relative;display:grid;place-items:center;flex:none}
+  .nyxwrap .halo{position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(circle,rgba(110,110,255,.5),rgba(170,120,255,.2) 45%,transparent 70%);filter:blur(40px);animation:halo 2.5s ease-in-out infinite}
+  @keyframes halo{0%,100%{scale:1;opacity:.85}50%{scale:1.12;opacity:1}}
+  .nyx{position:relative;border-radius:50%;background:radial-gradient(circle at 34% 28%,#5c5c64 0%,#1a1a1c 42%,#050505 75%);box-shadow:0 40px 80px rgba(0,0,0,.28),inset -14px -20px 40px rgba(0,0,0,.6);animation:bob 2.5s ease-in-out infinite}
+  .nyx .e{position:absolute;top:40%;width:13%;height:20%;border-radius:50%;background:#fff;box-shadow:0 0 18px rgba(255,255,255,.55);animation:blink 2.5s infinite, look 5s ease-in-out infinite}
   .nyx .e.l{left:31%}.nyx .e.r{right:31%}
-  .nyxwrap{position:relative;display:grid;place-items:center}
-  .nyxwrap .halo{position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,rgba(110,110,255,.45),rgba(170,120,255,.18) 45%,transparent 70%);filter:blur(40px)}
+  @keyframes blink{0%,88%,100%{scale:1 1}92%{scale:1 .08}}
+  @keyframes look{0%,30%,100%{translate:0 0}40%,60%{translate:-28% 0}70%,90%{translate:28% 0}}
+
+  /* screenshot card with glow + moving shine */
   .shot{position:relative;flex:none}
   .shot .glow{position:absolute;inset:4%;width:92%;height:92%;object-fit:cover;border-radius:40px;filter:blur(70px) saturate(1.9);opacity:.55;z-index:0}
   .shot .main{position:relative;display:block;width:100%;border-radius:28px;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.2);border:1px solid rgba(0,0,0,.06);z-index:1}
-  .grid3{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:900px;margin-top:30px}
-  .grid3 .card{padding:22px 22px}
-  .grid3 .card img{width:54px;height:54px}
-  .grid3 .card .v{font-size:26px}
-  .grid3 .card small{display:block;font-size:19px;color:var(--ink3);font-weight:500;margin-top:4px;line-height:1.3}
+  .shot::after{content:"";position:absolute;inset:0;border-radius:28px;z-index:2;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%);background-size:260% 100%;animation:shine 5s ease-in-out infinite;pointer-events:none}
+  @keyframes shine{0%,35%{background-position:140% 0}75%,100%{background-position:-40% 0}}
+
+  /* typed prompt + answer over the assistant shot */
+  .ask{position:absolute;z-index:5;display:flex;align-items:center;gap:12px;border-radius:22px;padding:16px 22px;font-size:25px;font-weight:600;text-align:left}
+  .ask img{width:34px;height:34px}
+  .typed{display:inline-block;white-space:nowrap;clip-path:inset(0 100% 0 0);animation:type 1.3s steps(22) var(--d,.9s) forwards}
+  @keyframes type{to{clip-path:inset(0 0 0 0)}}
+  .caret{display:inline-block;width:3px;height:28px;background:#5856d6;margin-left:4px;animation:caret .625s steps(1) infinite}
+  @keyframes caret{50%{opacity:0}}
+  .ref{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#5856d6;color:#fff;font-size:17px;font-weight:800;margin-left:6px}
+
+  .grid3{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:920px;margin-top:34px}
+  .grid3 .card{padding:24px 24px}
+  .grid3 .card img{width:60px;height:60px}
+  .grid3 .card .v{font-size:29px}
+  .grid3 .card small{display:block;font-size:20px;color:var(--ink3);font-weight:500;margin-top:4px;line-height:1.3}
   .keys{display:inline-flex;gap:10px;align-items:center;margin-top:24px;font-size:22px;font-weight:600;color:var(--ink3)}
-  .keys kbd{font-family:"JetBrains Mono";font-weight:700;font-size:24px;color:var(--ink);background:#fff;border:1px solid #d2d2d7;border-bottom-width:4px;border-radius:12px;padding:8px 16px}
-  .tg{width:880px;margin-top:28px;border-radius:30px;background:var(--mist);text-align:left;padding:4px 0}
-  .tg .r{display:flex;align-items:center;gap:18px;padding:17px 28px;font-size:27px;font-weight:600;position:relative;font-family:"Inter"}
+  .keys kbd{font-family:"JetBrains Mono";font-weight:700;font-size:24px;color:var(--ink);background:#fff;border:1px solid #d2d2d7;border-bottom-width:4px;border-radius:12px;padding:8px 16px;animation:key 2.5s var(--d,0s) infinite}
+  @keyframes key{0%,70%,100%{translate:0 0;border-bottom-width:4px}78%{translate:0 3px;border-bottom-width:1px}}
+
+  /* toggles that switch on one by one */
+  .tg{width:900px;margin-top:30px;border-radius:30px;background:var(--mist);text-align:left;padding:4px 0}
+  .tg .r{display:flex;align-items:center;gap:18px;padding:18px 28px;font-size:28px;font-weight:600;position:relative;font-family:"Inter"}
   .tg .r + .r::before{content:"";position:absolute;top:0;left:28px;right:28px;height:1px;background:rgba(0,0,0,.07)}
-  .tg .r img{width:44px;height:44px}
-  .tg .sw{margin-left:auto;width:78px;height:46px;border-radius:99px;background:#34c759;position:relative;flex:none}
-  .tg .sw::after{content:"";position:absolute;right:4px;top:4px;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.2)}
-  .ctrl{display:flex;gap:16px;margin-top:34px}
+  .tg .r img{width:46px;height:46px}
+  .tg .sw{margin-left:auto;width:80px;height:48px;border-radius:99px;background:#e3e3e8;position:relative;flex:none;animation:swbg .35s ease var(--d) forwards}
+  .tg .sw::after{content:"";position:absolute;left:4px;top:4px;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.2);animation:swk .35s cubic-bezier(.3,1.4,.5,1) var(--d) forwards}
+  @keyframes swbg{to{background:#34c759}}
+  @keyframes swk{to{translate:32px 0}}
+
+  /* buttons that get tapped */
+  .ctrl{position:relative;display:flex;gap:16px;margin-top:34px}
   .ctrl div{display:flex;align-items:center;gap:12px;border-radius:99px;padding:18px 34px;font-size:30px;font-weight:700;background:var(--mist);border:2px solid var(--hair)}
   .ctrl div img{width:40px;height:40px}
-  .ctrl .on{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .who{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px;max-width:900px}
+  .tap{animation:tap .4s ease var(--d,1.6s) forwards}
+  @keyframes tap{40%{scale:.92}100%{scale:1;background:var(--ink);color:#fff;border-color:var(--ink)}}
+  .finger{position:absolute;z-index:6;width:62px;height:62px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25));animation:finger 1.9s cubic-bezier(.3,.7,.3,1) var(--fd,.2s) both}
+  @keyframes finger{0%{opacity:0;translate:180px 160px}55%{opacity:1;translate:0 0;scale:1}70%{scale:.85}85%,100%{opacity:1;translate:0 0;scale:1}}
+  .quiz div{position:relative}
+
+  .who{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px;max-width:900px}
   .who span{border-radius:99px;padding:10px 20px;font-size:22px;font-weight:600;background:#fff;border:1px solid var(--hair)}
-  .ver{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:10px 22px;font-size:22px;font-weight:700;background:var(--ink);color:#fff;margin-bottom:22px}
-  .ver img{width:28px;height:28px}
+  .ver{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:11px 24px;font-size:23px;font-weight:700;background:var(--ink);color:#fff;margin-bottom:22px}
+  .ver img{width:30px;height:30px}
+  .beat{animation:beat 1.25s ease-in-out infinite}
+  @keyframes beat{0%,100%{scale:1}15%{scale:1.28}30%{scale:1}45%{scale:1.16}}
+  .pulse{animation:pulse 2.5s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(29,29,31,.35)}50%{box-shadow:0 0 0 16px rgba(29,29,31,0)}}
+  .icon{position:relative;flex:none}
+  .icon .glow{position:absolute;inset:8%;width:84%;height:84%;filter:blur(50px);opacity:.55;animation:halo 2.5s ease-in-out infinite}
+  .icon .main{position:relative;width:100%;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.3))}
+  .strike{text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:transparent;animation:strike .5s ease 1.9s forwards}
+  @keyframes strike{to{text-decoration-color:#ff453a;color:#8e8e93}}
+  .st.still{animation:bob 2.5s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -158,183 +207,198 @@
 
 <!-- ================= HOOKS ================= -->
 <section class="s f-dm" data-out="hooks/hook-1">
-  <div class="coolwash"></div>
-  <img class="st" src="img/1f319.png" style="width:120px;right:130px;top:140px;transform:rotate(14deg)">
-  <img class="st" src="img/2728.png" style="width:96px;left:130px;top:470px;transform:rotate(-10deg)">
+  <div class="coolwash"></div><div class="dotgrid"></div>
+  <img class="st still" src="img/1f319.png" style="--d:.7s;width:130px;right:120px;top:130px;transform:rotate(14deg)">
+  <img class="st still" src="img/2728.png" style="--d:.9s;width:100px;left:120px;top:470px;transform:rotate(-10deg)">
+  <img class="st still" src="img/1f389.png" style="--d:1.1s;width:96px;right:150px;top:560px;transform:rotate(8deg)">
   <div class="col">
-    <div class="nyxwrap" style="width:380px;height:425px;transform:rotate(-6deg);"><div class="halo"></div><div class="nyx" style="width:380px;height:425px"><i class="e l"></i><i class="e r"></i></div></div>
-    <div class="ver" style="margin-top:56px"><img src="img/1f389.png">Out today · 22 Dec</div>
-    <h1 style="font-size:132px;line-height:.98">Nyx 3.0.5<br>is here.</h1>
-    <p class="sub">6 changes that make your browser smarter and more private.</p>
+    <div class="nyxwrap" style="--d:0s;width:400px;height:448px;transform:rotate(-6deg)"><div class="halo"></div><div class="nyx" style="width:400px;height:448px"><i class="e l"></i><i class="e r"></i></div></div>
+    <div class="ver" style="--d:.5s;margin-top:58px"><img src="img/1f389.png">Out today · 22 Dec</div>
+    <h1  style="--d:.25s;font-size:136px;line-height:.98">Nyx 3.0.5<br>is here.</h1>
+    <p class="sub" style="--d:.45s">6 changes that make your browser<br><b>smarter</b> and <b>more private</b>.</p>
   </div>
   <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
 </section>
 
 <section class="s f-fraunces" data-out="hooks/hook-2">
-  <img class="st" src="img/1f36a.png" style="width:120px;right:110px;top:110px;transform:rotate(12deg)">
+  <div class="coolwash"></div><div class="dotgrid"></div>
+  <img class="st still" src="img/1f36a.png" style="--d:.6s;width:130px;right:100px;top:100px;transform:rotate(12deg)">
   <div class="col">
-    <div class="shot" style="width:860px;height:520px"><img class="glow" src="photos/nyx-private.jpg"><img class="main" src="photos/nyx-private.jpg" style="height:520px;object-position:center"></div>
-    <div class="badge glass" style="left:110px;top:520px;transform:rotate(-4deg)"><img src="img/1f6ab.png">0 cookies · 0 sign-ins</div>
-    <h1 style="margin-top:60px;font-size:108px">Private now<br>means private.</h1>
-    <p class="sub">Close the window and everything is gone. <img class="i" src="img/1f319.png" style="width:34px;height:34px"></p>
+    <div class="shot" style="--d:0s;width:880px;height:540px"><img class="glow" src="photos/nyx-private.jpg"><img class="main" src="photos/nyx-private.jpg" style="height:540px;object-position:center"></div>
+    <div class="badge glass pop" style="--d:.9s;left:100px;top:540px;transform:rotate(-4deg)"><img src="img/1f6ab.png">0 cookies · 0 sign-ins</div>
+    <h1  style="--d:.3s;margin-top:64px;font-size:112px">Private now<br>means private.</h1>
+    <p class="sub" style="--d:.5s">Close the window and everything is gone. <img class="i" src="img/1f319.png" style="width:34px;height:34px"></p>
   </div>
   <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div><div class="credit">Screenshots: Nyx</div>
 </section>
 
 <section class="s f-serif" data-out="hooks/hook-3">
-  <img class="st" src="img/1f4ac.png" style="width:120px;right:100px;top:130px;transform:rotate(10deg)">
+  <div class="coolwash"></div><div class="dotgrid"></div>
+  <img class="st still" src="img/1f4ac.png" style="--d:.5s;width:130px;right:90px;top:110px;transform:rotate(10deg)">
   <div class="col">
-    <div class="shot" style="width:880px;height:560px"><img class="glow" src="photos/nyx-assistant.jpg"><img class="main" src="photos/nyx-assistant.jpg" style="height:560px;object-position:center"></div>
-    <h1 style="margin-top:50px">Ask the page.<br><em>It answers.</em></h1>
+    <div class="shot" style="--d:0s;width:900px;height:570px"><img class="glow" src="photos/nyx-assistant.jpg"><img class="main" src="photos/nyx-assistant.jpg" style="height:570px;object-position:center"><div class="ask glass pop" style="--d:.7s;left:40px;bottom:36px"><img src="img/2728.png"><span class="typed" style="--d:1s">Summarize this page</span><i class="caret"></i></div></div>
+    <h1  style="--d:.3s;margin-top:54px;font-size:128px">Ask the page.<br><em>It answers.</em></h1>
   </div>
   <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div><div class="credit">Screenshots: Nyx</div>
 </section>
 
 <section class="s f-sora" data-out="hooks/hook-4">
-  <div class="coolwash"></div>
-  <img class="st" src="img/1f914.png" style="width:110px;left:130px;top:190px;transform:rotate(-10deg)">
+  <div class="coolwash"></div><div class="dotgrid"></div>
+  <img class="st still" src="img/1f914.png" style="--d:.6s;width:120px;left:120px;top:180px;transform:rotate(-10deg)">
   <div class="col">
-    <div class="nyxwrap" style="width:300px;height:336px;transform:rotate(5deg);"><div class="halo"></div><div class="nyx" style="width:300px;height:336px"><i class="e l"></i><i class="e r"></i></div></div>
-    <div class="eyebrow" style="margin-top:50px">Quick quiz</div>
-    <h1 style="font-size:82px;line-height:1.05">Does private mode<br>really forget you?</h1>
-    <div class="quiz"><div><img src="img/1f60c.png">Yes</div><div><img src="img/1f633.png">Not always</div></div>
-    <div class="hint">Answer inside <img src="img/1f449.png"></div>
+    <div class="nyxwrap" style="--d:0s;width:300px;height:336px;transform:rotate(5deg)"><div class="halo"></div><div class="nyx" style="width:300px;height:336px"><i class="e l"></i><i class="e r"></i></div></div>
+    <div class="eyebrow" style="--d:.2s;margin-top:54px">Quick quiz</div>
+    <h1  style="--d:.3s;font-size:86px;line-height:1.05">Does private mode<br>really forget you?</h1>
+    <div class="quiz" style="--d:.5s"><div><img src="img/1f60c.png">Yes</div><div class="tap" style="--d:1.9s"><img src="img/1f633.png">Not always<img class="finger" src="img/1f446.png" style="width:62px;height:62px;--fd:.6s;right:-10px;bottom:-56px"></div></div>
+    <div class="hint" style="--d:.7s;margin-top:66px">Answer inside <img src="img/1f449.png"></div>
   </div>
   <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
 </section>
 
 <section class="s f-grotesk" data-out="hooks/hook-5">
-  <img class="st" src="img/1f9e0.png" style="width:200px;left:220px;top:200px;transform:rotate(-10deg)">
-  <img class="st" src="img/1f4ac.png" style="width:200px;right:220px;top:230px;transform:rotate(8deg)">
-  <img class="st" src="img/2728.png" style="width:100px;left:490px;top:400px;transform:rotate(-4deg)">
-  <div class="col" style="justify-content:flex-end;bottom:250px">
-    <div class="eyebrow">New in Nyx 3.0.5</div>
-    <h1 style="font-size:96px;line-height:1.02">Your browser can<br>now explain what<br>you’re reading.</h1>
-    <p class="sub">Select text, right-click, done.</p>
+  <div class="coolwash"></div><div class="dotgrid"></div>
+  <img class="st still" src="img/1f9e0.png" style="--d:.2s;width:210px;left:200px;top:190px;transform:rotate(-10deg)">
+  <img class="st still" src="img/1f4ac.png" style="--d:.4s;width:210px;right:200px;top:220px;transform:rotate(8deg)">
+  <img class="st still" src="img/2728.png" style="--d:.6s;width:110px;left:485px;top:400px;transform:rotate(-4deg)">
+  <div class="col" style="justify-content:flex-end;bottom:240px">
+    <div class="eyebrow" style="--d:.5s">New in Nyx 3.0.5</div>
+    <h1  style="--d:.6s;font-size:98px;line-height:1.02">Your browser can<br>now explain what<br>you’re reading.</h1>
+    <p class="sub" style="--d:.8s">Select text, right-click, done.</p>
   </div>
   <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
 </section>
 
 <!-- ================= CAROUSEL 2–9 ================= -->
 <section class="s f-tight" data-out="slides/slide-2" data-i="2">
+  <div class="coolwash"></div><div class="dotgrid"></div>
   <div class="col">
-    <div class="eyebrow">Nyx 3.0.5 · what’s new</div>
-    <h2>6 big changes.</h2>
+    <div class="eyebrow up">Nyx 3.0.5 · what’s new</div>
+    <h2 class="up" style="--d:.1s;font-size:96px">6 big changes.</h2>
     <div class="grid3">
-      <div class="card"><img src="img/1f4ac.png"><div class="v">Ask the page</div><small>AI beside any site</small></div>
-      <div class="card dark"><img src="img/1f319.png"><div class="v">Real private windows</div><small style="color:#a1a1a6">No cookies, erased on close</small></div>
-      <div class="card"><img src="img/2699-fe0f.png"><div class="v">Switches that work</div><small>DNS, IP, fingerprinting</small></div>
-      <div class="card"><img src="img/23f8-fe0f.png"><div class="v">Take over the AI</div><small>Pause the agent any time</small></div>
-      <div class="card"><img src="img/1f3a8.png"><div class="v">Nyx Store</div><small>Themes and wallpapers</small></div>
-      <div class="card"><img src="img/1f50e.png"><div class="v">Nyx Search</div><small>A search engine of its own</small></div>
+      <div class="card pop" style="--d:.4s"><img src="img/1f4ac.png"><div class="v">Ask the page</div><small>AI beside any site</small></div>
+      <div class="card dark pop" style="--d:.55s"><img src="img/1f319.png"><div class="v">Real private windows</div><small style="color:#a1a1a6">No cookies, erased on close</small></div>
+      <div class="card pop" style="--d:.7s"><img src="img/2699-fe0f.png"><div class="v">Switches that work</div><small>DNS, IP, fingerprinting</small></div>
+      <div class="card pop" style="--d:.85s"><img src="img/23f8-fe0f.png"><div class="v">Take over the AI</div><small>Pause the agent any time</small></div>
+      <div class="card pop" style="--d:1s"><img src="img/1f3a8.png"><div class="v">Nyx Store</div><small>Themes and wallpapers</small></div>
+      <div class="card pop" style="--d:1.15s"><img src="img/1f50e.png"><div class="v">Nyx Search</div><small>A search engine of its own</small></div>
     </div>
-    <div class="hint" style="font-size:25px">Which one would you try first? Tell me below <img src="img/1f447.png"></div>
+    <div class="hint up" style="--d:1.4s;font-size:26px">Which one would you try first? Tell me below <img class="float" src="img/1f447.png"></div>
   </div>
   <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
 </section>
 
 <section class="s f-serif" data-out="slides/slide-3" data-i="3">
+  <div class="coolwash"></div><div class="dotgrid"></div>
   <div class="col">
-    <div class="eyebrow">01 · Ask about the page</div>
-    <div class="shot" style="width:880px;height:500px"><img class="glow" src="photos/nyx-assistant.jpg"><img class="main" src="photos/nyx-assistant.jpg" style="height:500px;object-position:center"></div>
-    <h2 style="margin-top:36px">Summarize. Ask.<br><em>Compare tabs.</em></h2>
-    <p class="sub" style="font-size:28px">Numbers in the answer jump to the <b>exact words</b> on the page. Words that aren’t on it get marked.</p>
-    <div class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd></div>
+    <div class="eyebrow up">01 · Ask about the page</div>
+    <div class="shot up" style="--d:.1s;width:900px;height:520px"><img class="glow" src="photos/nyx-assistant.jpg"><img class="main" src="photos/nyx-assistant.jpg" style="height:520px;object-position:center"><div class="ask glass pop" style="--d:.6s;left:36px;top:36px"><img src="img/2728.png"><span class="typed" style="--d:.9s">Summarize this page</span><i class="caret"></i></div><div class="ask glass pop" style="--d:2.4s;right:36px;bottom:36px;background:rgba(88,86,214,.92);color:#fff;border-color:transparent">Here it is in 3 points<span class="ref">1</span><span class="ref">2</span><span class="ref">3</span></div></div>
+    <h2 class="up" style="--d:.3s;margin-top:40px">Summarize. Ask.<br><em>Compare tabs.</em></h2>
+    <p class="sub up" style="--d:.5s;font-size:29px">Numbers in the answer jump to the <b>exact words</b> on the page. Words that aren’t on it get marked.</p>
+    <div class="keys up" style="--d:.7s"><kbd style="--d:0s">Ctrl</kbd>+<kbd style="--d:.08s">Shift</kbd>+<kbd style="--d:.16s">Y</kbd></div>
   </div>
   <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div><div class="credit">Screenshots: Nyx</div>
 </section>
 
 <section class="s f-fraunces" data-out="slides/slide-4" data-i="4">
-  <img class="st" src="img/1f36a.png" style="width:110px;right:110px;top:120px;transform:rotate(12deg)">
+  <div class="coolwash"></div><div class="dotgrid"></div>
+  <img class="st" src="img/1f36a.png" style="--d:.6s;width:120px;right:100px;top:110px;transform:rotate(12deg)">
   <div class="col">
-    <div class="eyebrow">02 · Private means private</div>
-    <div class="shot" style="width:820px;height:440px"><img class="glow" src="photos/nyx-private.jpg"><img class="main" src="photos/nyx-private.jpg" style="height:440px;object-position:center"></div>
-    <div class="two" style="margin-top:30px">
-      <div class="card"><img src="img/1f36a.png"><div class="k">Before 3.0.5</div><div class="v">Private tabs still used your normal cookies</div><span class="tag" style="background:#ffe5e3;color:#c4271b">Fixed</span></div>
-      <div class="card dark"><img src="img/1f319.png"><div class="k">Now</div><div class="v">No cookies, no sign-ins. All erased on close</div><span class="tag" style="background:#34c759">Really private</span></div>
+    <div class="eyebrow up">02 · Private means private</div>
+    <div class="shot up" style="--d:.1s;width:860px;height:460px"><img class="glow" src="photos/nyx-private.jpg"><img class="main" src="photos/nyx-private.jpg" style="height:460px;object-position:center"></div>
+    <div class="two" style="margin-top:32px;width:920px">
+      <div class="card pop" style="--d:.7s"><img src="img/1f36a.png"><div class="k">Before 3.0.5</div><div class="v"><span class="strike">Private tabs still used your normal cookies</span></div><span class="tag pop" style="--d:2.2s;background:#ffe5e3;color:#c4271b">Fixed</span></div>
+      <div class="card dark pop" style="--d:.9s"><img src="img/1f319.png"><div class="k">Now</div><div class="v">No cookies, no sign-ins. All erased on close</div><span class="tag pop" style="--d:2.5s;background:#34c759">Really private</span></div>
     </div>
   </div>
   <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div><div class="credit">Screenshots: Nyx</div>
 </section>
 
 <section class="s f-mono" data-out="slides/slide-5" data-i="5">
+  <div class="coolwash"></div><div class="dotgrid"></div>
+  <img class="st" src="img/26a1.png" style="--d:.5s;width:110px;right:120px;top:140px;transform:rotate(12deg)">
   <div class="col">
-    <div class="eyebrow">03 · Switches that do their job</div>
-    <h2>Flip it.<br>It works.</h2>
-    <div class="tg">
-      <div class="r"><img src="img/1f310.png">Secure DNS<i class="sw"></i></div>
-      <div class="r"><img src="img/1f441-fe0f.png">Hide your local IP<i class="sw"></i></div>
-      <div class="r"><img src="img/1f6e1-fe0f.png">Blocking strength<i class="sw"></i></div>
-      <div class="r"><img src="img/1f36a.png">Cookie banners<i class="sw"></i></div>
-      <div class="r"><img src="img/1f6ab.png">Do Not Track<i class="sw"></i></div>
-      <div class="r"><img src="img/1f575-fe0f.png">Fingerprinting protection<i class="sw"></i></div>
+    <div class="eyebrow up">03 · Switches that do their job</div>
+    <h2 class="up" style="--d:.1s;font-size:76px">Flip it.<br>It works.</h2>
+    <div class="tg up" style="--d:.3s">
+      <div class="r"><img src="img/1f310.png">Secure DNS<i class="sw" style="--d:1s"></i></div>
+      <div class="r"><img src="img/1f441-fe0f.png">Hide your local IP<i class="sw" style="--d:1.3s"></i></div>
+      <div class="r"><img src="img/1f6e1-fe0f.png">Blocking strength<i class="sw" style="--d:1.6s"></i></div>
+      <div class="r"><img src="img/1f36a.png">Cookie banners<i class="sw" style="--d:1.9s"></i></div>
+      <div class="r"><img src="img/1f6ab.png">Do Not Track<i class="sw" style="--d:2.2s"></i></div>
+      <div class="r"><img src="img/1f575-fe0f.png">Fingerprinting protection<i class="sw" style="--d:2.5s"></i></div>
     </div>
-    <p class="sub" style="font-size:26px">They now follow your settings, every one.</p>
+    <p class="sub up" style="--d:.5s;font-size:27px">They now follow your settings, every one.</p>
   </div>
   <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
 </section>
 
 <section class="s f-sora" data-out="slides/slide-6" data-i="6">
-  <div class="coolwash"></div>
-  <img class="st" src="img/1f916.png" style="width:120px;right:150px;top:150px;transform:rotate(10deg)">
+  <div class="coolwash"></div><div class="dotgrid"></div>
+  <img class="st" src="img/1f916.png" style="--d:.5s;width:130px;right:140px;top:140px;transform:rotate(10deg)">
   <div class="col">
-    <div class="eyebrow">04 · AI Agent</div>
-    <div class="nyxwrap" style="width:240px;height:268px;transform:rotate(-4deg);"><div class="halo"></div><div class="nyx" style="width:240px;height:268px"><i class="e l"></i><i class="e r"></i></div></div>
-    <h2 style="margin-top:40px;font-size:80px">Take over<br>any time.</h2>
-    <div class="ctrl"><div class="on"><img src="img/23f8-fe0f.png">Pause</div><div><img src="img/25b6-fe0f.png">Resume</div></div>
-    <p class="sub" style="font-size:27px">Pause the agent to sign in or look around. Assistants see <b>nothing</b> until you press Resume.</p>
-    <div class="who"><span>Ollama (on your PC)</span><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>OpenRouter</span></div>
+    <div class="eyebrow up">04 · AI Agent</div>
+    <div class="nyxwrap pop" style="--d:.1s;width:250px;height:280px;transform:rotate(-4deg)"><div class="halo"></div><div class="nyx" style="width:250px;height:280px"><i class="e l"></i><i class="e r"></i></div></div>
+    <h2 class="up" style="--d:.2s;margin-top:44px;font-size:86px">Take over<br>any time.</h2>
+    <div class="ctrl up" style="--d:.4s"><div class="tap" style="--d:1.7s"><img src="img/23f8-fe0f.png">Pause<img class="finger" src="img/1f446.png" style="width:62px;height:62px;--fd:.4s;right:-14px;bottom:-58px"></div><div><img src="img/25b6-fe0f.png">Resume</div></div>
+    <p class="sub up" style="--d:.6s;font-size:28px;margin-top:70px">Pause the agent to sign in or look around. Assistants see <b>nothing</b> until you press Resume.</p>
+    <div class="who">
+      <span class="pop" style="--d:2.2s">Ollama (on your PC)</span><span class="pop" style="--d:2.3s">Claude</span><span class="pop" style="--d:2.4s">ChatGPT</span><span class="pop" style="--d:2.5s">Gemini</span><span class="pop" style="--d:2.6s">OpenRouter</span>
+    </div>
   </div>
   <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
 </section>
 
 <section class="s f-dm" data-out="slides/slide-7" data-i="7">
-  <img class="st" src="img/1f3a8.png" style="width:120px;left:110px;top:130px;transform:rotate(-12deg)">
+  <div class="coolwash"></div><div class="dotgrid"></div>
+  <img class="st" src="img/1f3a8.png" style="--d:.6s;width:130px;left:100px;top:110px;transform:rotate(-12deg)">
   <div class="col">
-    <div class="eyebrow">05 · Nyx Store</div>
-    <div class="shot" style="width:880px;height:540px"><img class="glow" src="photos/nyx-store.jpg"><img class="main" src="photos/nyx-store.jpg" style="height:540px;object-position:center top"></div>
-    <h2 style="margin-top:38px;font-size:92px">Make Nyx yours.</h2>
-    <p class="sub" style="font-size:28px">Themes and wallpapers for the start page. Make your own with a live preview, share it as a file, or send it to the store.</p>
+    <div class="eyebrow up">05 · Nyx Store</div>
+    <div class="shot up" style="--d:.1s;width:900px;height:560px"><img class="glow" src="photos/nyx-store.jpg"><img class="main" src="photos/nyx-store.jpg" style="height:560px;object-position:center top"></div>
+    <h2 class="up" style="--d:.3s;margin-top:42px;font-size:100px">Make Nyx yours.</h2>
+    <p class="sub up" style="--d:.5s;font-size:29px">Themes and wallpapers for the start page. Make your own with a live preview, share it as a file, or send it to the store.</p>
   </div>
   <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div><div class="credit">Screenshots: Nyx</div>
 </section>
 
 <section class="s f-grotesk" data-out="slides/slide-8" data-i="8">
-  <img class="st" src="img/2728.png" style="width:110px;right:110px;top:110px;transform:rotate(10deg)">
-  <img class="st" src="img/1f50e.png" style="width:120px;left:100px;top:120px;transform:rotate(-12deg)">
+  <div class="coolwash"></div><div class="dotgrid"></div>
+  <img class="st" src="img/2728.png" style="--d:.4s;width:110px;right:100px;top:100px;transform:rotate(10deg)">
+  <img class="st" src="img/1f50e.png" style="--d:.3s;width:120px;left:90px;top:110px;transform:rotate(-12deg)">
   <div class="col">
-    <div class="eyebrow">06 · And more</div>
-    <h2 style="font-size:80px">Nyx Search +<br>small things you’ll love.</h2>
-    <div class="fix">
-      <div class="glass" style="background:var(--mist)"><img src="img/1f50e.png"><div>A search engine of its own<small>Web, images, videos and news in one list</small></div></div>
-      <div class="glass" style="background:var(--mist)"><img src="img/1f4cc.png"><div>Your own index<small>Search inside the sites you rely on, even with typos</small></div></div>
-      <div class="glass" style="background:var(--mist)"><img src="img/1f4dd.png"><div>Right-click any text<small>Explain, translate or rewrite it</small></div></div>
-      <div class="glass" style="background:var(--mist)"><img src="img/1f9f0.png"><div>3 new tools<small>Image converter, text cleaner, read aloud</small></div></div>
-      <div class="glass" style="background:var(--mist)"><img src="img/1f512.png"><div>Encrypted backup<small>Favorites, bookmarks, history, tabs and settings</small></div></div>
+    <div class="eyebrow up">06 · And more</div>
+    <h2 class="up" style="--d:.1s;font-size:84px">Nyx Search +<br>small things you’ll love.</h2>
+    <div class="fix" style="width:920px">
+      <div class="glass pop" style="--d:.5s;background:var(--mist)"><img src="img/1f50e.png"><div>A search engine of its own<small>Web, images, videos and news in one list</small></div></div>
+      <div class="glass pop" style="--d:.7s;background:var(--mist)"><img src="img/1f4cc.png"><div>Your own index<small>Search inside the sites you rely on, even with typos</small></div></div>
+      <div class="glass pop" style="--d:.9s;background:var(--mist)"><img src="img/1f4dd.png"><div>Right-click any text<small>Explain, translate or rewrite it</small></div></div>
+      <div class="glass pop" style="--d:1.1s;background:var(--mist)"><img src="img/1f9f0.png"><div>3 new tools<small>Image converter, text cleaner, read aloud</small></div></div>
+      <div class="glass pop" style="--d:1.3s;background:var(--mist)"><img src="img/1f512.png"><div>Encrypted backup<small>Favorites, bookmarks, history, tabs and settings</small></div></div>
     </div>
   </div>
   <div class="foot"><span class="h">riyad__31mh</span>·<span>Swipe →</span></div>
 </section>
 
 <section class="s f-manrope" data-out="slides/slide-9" data-i="9">
-  <div class="coolwash"></div>
-  <img class="st" src="img/1f319.png" style="width:110px;right:140px;top:140px;transform:rotate(10deg)">
+  <div class="coolwash"></div><div class="dotgrid"></div>
+  <img class="st" src="img/1f319.png" style="--d:.6s;width:120px;right:130px;top:130px;transform:rotate(10deg)">
+  <img class="st" src="img/2728.png" style="--d:.8s;width:96px;left:140px;top:330px;transform:rotate(-10deg)">
   <div class="col">
-    <div class="nyxwrap" style="width:230px;height:257px;transform:rotate(6deg);"><div class="halo"></div><div class="nyx" style="width:230px;height:257px"><i class="e l"></i><i class="e r"></i></div></div>
-    <h2 style="margin-top:40px;font-size:88px">Free. No account.<br>6.8 MB.</h2>
-    <div class="chip glass" style="margin-top:22px"><img src="img/1fa9f.png">Windows 10 &amp; 11 · nyx-browser-mcarze.netlify.app</div>
-    <div class="comment glass">
+    <div class="icon pop" style="width:250px"><img class="glow" src="photos/nyx-icon.png"><img class="main float" src="photos/nyx-icon.png"></div>
+    <h2 class="up" style="--d:.2s;margin-top:44px;font-size:92px">Free. No account.<br>6.8 MB.</h2>
+    <div class="chip glass up" style="--d:.4s;margin-top:22px"><img src="img/1fa9f.png">Windows 10 &amp; 11 · nyx-browser-mcarze.netlify.app</div>
+    <div class="comment glass pop" style="--d:1s">
       <div class="av"><img src="img/1f319.png"></div>
       <div><b>riyad__31mh</b><p>Comment <img class="i" src="img/1f319.png" style="width:30px;height:30px"> if you’re trying Nyx today</p></div>
-      <img class="like" src="img/2764-fe0f.png">
+      <img class="like beat" src="img/2764-fe0f.png">
     </div>
     <div class="cta">
-      <div class="glass"><img src="img/1f516.png">Save</div>
-      <div class="glass"><img src="img/1f4e4.png">Share</div>
-      <div class="on"><img src="img/2795.png">Follow</div>
+      <div class="glass pop" style="--d:1.4s"><img src="img/1f516.png">Save</div>
+      <div class="glass pop" style="--d:1.55s"><img src="img/1f4e4.png">Share</div>
+      <div class="on pop" style="--d:1.7s"><img src="img/2795.png">Follow</div>
     </div>
   </div>
   <div class="foot"><span class="h">riyad__31mh</span></div>
+  <div class="credit">Icon: Nyx</div>
 </section>
 
 </div>

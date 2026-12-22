@@ -41,6 +41,7 @@ Master reference: `instagram/cookie-heist-post/`. The owner chose option 2 from 
 - Glass chips and badges (`.glass`) on top of the photo glow.
 - Footer: `riyad__31mh · Swipe →`, progress dots, and a small photo credit bottom-right.
 - Real photos only (Wikimedia Commons: CC0, CC BY, CC BY-SA, public domain), credited. Never AI images.
+- **Motion version** (reference: `instagram/nyx-update-post/`): CSS entrance + loop animations on a 5 s loop, rendered frame-exact with `render-anim.js`, exported as MP4 (what Instagram plays; GIFs post as still images) and GIF previews. Hooks start fully visible on frame 0 so the cover is never empty.
 
 ## Account direction (owner feedback, latest — overrides earlier notes)
 - **Niche (since 2026-12-13): cybersecurity and reverse engineering.** How attacks really worked, how experts read malware and apps without source code, tools (Ghidra, debuggers), CTFs, how to start learning. Educational and defensive: explain how things work, never step-by-step instructions for attacking real targets. The owner no longer wants people/founder stories.
